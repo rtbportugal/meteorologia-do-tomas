@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Meteorologia de Portugal: tempo de agora, previsão de hoje por horas e próximos 5 dias em Lisboa, Porto, Coimbra, Braga, Faro, Funchal e Ponta Delgada." />
+<meta name="description" content="Meteorologia de Portugal: tempo de agora, previsão de hoje por horas e próximos 5 dias em 22 cidades, de Bragança a Faro, incluindo Madeira e Açores." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Meteorologia" />
@@ -58,6 +58,9 @@ h2{font-size:1.55rem;margin:30px 0 12px}
 section{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:18px 0}
 section h2{margin-top:0}
 .lead{color:var(--muted);margin-top:-4px}
+.citySearch{width:100%;font:inherit;font-size:1.08rem;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:14px 20px;margin:0 0 14px;min-height:56px}
+.citySearch::placeholder{color:var(--muted)}
+.noCity{grid-column:1/-1;text-align:center;font-weight:700;color:var(--muted);padding:14px}
 .cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
 .cityBtn{border:0;border-radius:18px;padding:16px 8px;color:#fff;font-weight:800;font-size:1.12rem;min-height:64px;box-shadow:var(--shadow);transition:transform.15s}
 .cityBtn small{display:block;font-weight:700;font-size:.85rem;opacity:.95}
@@ -169,7 +172,8 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 
   <section aria-labelledby="h-cidades">
     <h2 id="h-cidades">Escolhe a tua cidade</h2>
-    <p class="lead">Toca numa cidade — por exemplo <b>Lisboa</b> — e vê todos os detalhes: vento, chuva, hora a hora e muito mais!</p>
+    <p class="lead">Agora são <b>22 cidades</b>! Toca numa cidade — por exemplo <b>Lisboa</b> — e vê todos os detalhes: vento, chuva, hora a hora e muito mais. Também podes escrever o nome da cidade:</p>
+    <input class="citySearch" id="citySearch" type="search" placeholder="Procurar uma cidade… ex.: Évora" aria-label="Procurar uma cidade pelo nome" autocomplete="off" />
     <div class="cities" id="cityBtns"></div>
   </section>
 
@@ -199,7 +203,7 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
   </section>
 
   <section aria-labelledby="h-todas">
-    <h2 id="h-todas">Todas as cidades agora</h2>
+    <h2 id="h-todas">Todas as 22 cidades agora</h2>
     <p class="lead">Toca numa cidade para abrires todos os detalhes dela: vento, chuva e hora a hora.</p>
     <div class="allGrid" id="allBox"><div class="loading">A carregar as cidades… </div></div>
   </section>
@@ -253,13 +257,28 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 <script>
 "use strict";
 var CITIES = [
-  {name:"Lisboa",       lat:38.7223, lon:-9.1393,  tz:"Europe/Lisbon",    color:"#0e74e9", },
-  {name:"Porto",        lat:41.1579, lon:-8.6291,  tz:"Europe/Lisbon",    color:"#7c3aed", },
-  {name:"Coimbra",      lat:40.2033, lon:-8.4103,  tz:"Europe/Lisbon",    color:"#db2777", },
-  {name:"Braga",        lat:41.5454, lon:-8.4265,  tz:"Europe/Lisbon",    color:"#ea580c", },
-  {name:"Faro",         lat:37.0194, lon:-7.9304,  tz:"Europe/Lisbon",    color:"#b45309", },
-  {name:"Funchal",      lat:32.6669, lon:-16.9241, tz:"Atlantic/Madeira", color:"#059669", },
-  {name:"Ponta Delgada",lat:37.7412, lon:-25.6756, tz:"Atlantic/Azores",  color:"#0891b2", }
+  {name:"Lisboa",           lat:38.7223, lon:-9.1393,  tz:"Europe/Lisbon",    color:"#0e74e9"},
+  {name:"Porto",            lat:41.1579, lon:-8.6291,  tz:"Europe/Lisbon",    color:"#7c3aed"},
+  {name:"Braga",            lat:41.5454, lon:-8.4265,  tz:"Europe/Lisbon",    color:"#ea580c"},
+  {name:"Viana do Castelo", lat:41.6932, lon:-8.8329,  tz:"Europe/Lisbon",    color:"#0891b2"},
+  {name:"Vila Real",        lat:41.3006, lon:-7.7422,  tz:"Europe/Lisbon",    color:"#059669"},
+  {name:"Bragança",         lat:41.8061, lon:-6.7567,  tz:"Europe/Lisbon",    color:"#db2777"},
+  {name:"Aveiro",           lat:40.6405, lon:-8.6538,  tz:"Europe/Lisbon",    color:"#2563eb"},
+  {name:"Coimbra",          lat:40.2033, lon:-8.4103,  tz:"Europe/Lisbon",    color:"#db2777"},
+  {name:"Viseu",            lat:40.6566, lon:-7.9125,  tz:"Europe/Lisbon",    color:"#7c3aed"},
+  {name:"Guarda",           lat:40.5373, lon:-7.2677,  tz:"Europe/Lisbon",    color:"#0891b2"},
+  {name:"Castelo Branco",   lat:39.8222, lon:-7.4909,  tz:"Europe/Lisbon",    color:"#ea580c"},
+  {name:"Leiria",           lat:39.7436, lon:-8.8071,  tz:"Europe/Lisbon",    color:"#059669"},
+  {name:"Santarém",         lat:39.2362, lon:-8.6860,  tz:"Europe/Lisbon",    color:"#b45309"},
+  {name:"Setúbal",          lat:38.5244, lon:-8.8882,  tz:"Europe/Lisbon",    color:"#0e74e9"},
+  {name:"Portalegre",       lat:39.2967, lon:-7.4285,  tz:"Europe/Lisbon",    color:"#7c3aed"},
+  {name:"Évora",            lat:38.5714, lon:-7.9093,  tz:"Europe/Lisbon",    color:"#db2777"},
+  {name:"Beja",             lat:38.0156, lon:-7.8632,  tz:"Europe/Lisbon",    color:"#b45309"},
+  {name:"Faro",             lat:37.0194, lon:-7.9304,  tz:"Europe/Lisbon",    color:"#ea580c"},
+  {name:"Funchal",          lat:32.6669, lon:-16.9241, tz:"Atlantic/Madeira", color:"#059669"},
+  {name:"Ponta Delgada",    lat:37.7412, lon:-25.6756, tz:"Atlantic/Azores",  color:"#0891b2"},
+  {name:"Angra do Heroísmo",lat:38.6556, lon:-27.2150, tz:"Atlantic/Azores",  color:"#2563eb"},
+  {name:"Horta",            lat:38.5347, lon:-28.6291, tz:"Atlantic/Azores",  color:"#7c3aed"}
 ];
 var DAY_COLORS = ["#0e74e9","#7c3aed","#db2777","#ea580c","#059669"];
 var current = 0, lastData = null, lastCity = null;
@@ -381,11 +400,21 @@ function errorHtml(){
     'Verifica a tua ligação à internet e toca no botão <b>«Tentar outra vez»</b>. Vai correr bem!</div>';
 }
 
+function normTxt(t){
+  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
 function renderCityBtns(){
-  $("cityBtns").innerHTML = CITIES.map(function(c,i){
+  var box = $("citySearch");
+  var q = box ? normTxt(box.value.trim()) : "";
+  var shown = 0;
+  var html = CITIES.map(function(c,i){
+    if (q && normTxt(c.name).indexOf(q) < 0) return "";
+    shown++;
     return '<button type="button" class="cityBtn" data-i="'+i+'" aria-pressed="'+(i===current)+'" style="background:'+c.color+'">' +
       c.name + "<small>ver detalhes</small></button>";
   }).join("");
+  $("cityBtns").innerHTML = shown ? html :
+    '<p class="noCity">Não encontrei essa cidade. Tenta outro nome, por exemplo «Porto» ou «Évora».</p>';
   var btns = $("cityBtns").querySelectorAll(".cityBtn");
   for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
     selectCity(parseInt(this.getAttribute("data-i"),10));
@@ -618,6 +647,7 @@ function loadAll(){
 
 function selectCity(i){
   current = i;
+  var box = $("citySearch"); if (box) box.value = "";
   renderCityBtns();
   loadCity(false);
   $("h-agora").scrollIntoView({behavior:"smooth"});
@@ -717,6 +747,7 @@ var factI = Math.floor(Math.random()*FACTS.length);
 function showFact(){ $("factBox").textContent = FACTS[factI % FACTS.length]; }
 $("factBtn").addEventListener("click", function(){ factI++; showFact(); });
 
+$("citySearch").addEventListener("input", renderCityBtns);
 renderCityBtns();
 renderQuiz();
 showFact();
