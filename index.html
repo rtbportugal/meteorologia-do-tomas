@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Meteorologia" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="theme-color" content="#0284c7" />
+<meta name="theme-color" content="#1b3a5c" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -18,46 +18,40 @@
 <title>Meteorologia</title>
 <style>
 :root{
-  --navy:#0c4a6e; --navy2:#0369a1; --gold:#f59e0b; --gold-soft:#fde68a;
-  --burgundy:#be123c; --olive:#059669;
-  --sky:#0284c7; --teal:#0d9488; --coral:#f43f5e; --orange:#ea580c;
-  --purple:#7c3aed; --pink:#db2777; --green:#16a34a; --yellow:#eab308;
-  --ink:#172554; --muted:#475569; --card:#ffffff; --bg:#e0f2fe;
-  --line:#bae6fd; --radius:14px;
-  --shadow:0 8px 24px rgba(2,132,199,.18);
-  --rainbow:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899);
+  --navy:#1b3a5c; --navy2:#24567a; --gold:#a87f2d; --gold-soft:#d9c08a;
+  --sky:#3a7ca5; --ink:#1e2a36; --muted:#5b6b7a; --card:#ffffff; --bg:#eef3f7;
+  --line:#d3dee7; --radius:14px;
+  --shadow:0 4px 16px rgba(27,58,92,.10);
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --body:"Lora",Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --ink:#f0f9ff; --muted:#bae6fd; --card:#172554; --bg:#0c1445; --line:#1e40af; --shadow:0 8px 24px rgba(0,0,0,.5); }
+  :root{ --ink:#eef4f9; --muted:#b8c9d8; --card:#1c2f42; --bg:#12202f; --line:#334e66; --shadow:0 4px 16px rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--body);background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 22%,#fef9c3 55%,#ffe4e6 82%,#ede9fe 100%);color:var(--ink);line-height:1.55}
-@media (prefers-color-scheme: dark){ body{background:linear-gradient(180deg,#0c1445 0%,#172554 35%,#3b0764 70%,#500724 100%)} }
-body::before{content:"";display:block;height:10px;background:var(--rainbow)}
+body{margin:0;font-family:var(--body);background:linear-gradient(180deg,#e3edf4 0%,var(--bg) 30%,#f7fafc 100%);color:var(--ink);line-height:1.55}
+@media (prefers-color-scheme: dark){ body{background:linear-gradient(180deg,#0e1a27 0%,var(--bg) 40%,#16283a 100%)} }
+body::before{content:"";display:block;height:4px;background:var(--gold)}
 main{max-width:1020px;margin:0 auto;padding:0 16px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* Masthead clássico */
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0284c7 0%,#06b6d4 30%,#2563eb 55%,#7c3aed 80%,#db2777 100%);color:#fff;text-align:center;padding:26px 18px 38px;margin:0 -16px 24px;border-radius:0 0 28px 28px;box-shadow:0 14px 34px rgba(37,99,235,.35)}
-.hero::before{content:"";position:absolute;inset:auto -60px -110px auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.85),rgba(249,115,22,.45) 55%,transparent 72%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--rainbow)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#16324f 0%,var(--navy) 55%,var(--navy2) 100%);color:#fff;text-align:center;padding:26px 18px 36px;margin:0 -16px 24px;border-bottom:4px double var(--gold-soft);box-shadow:0 10px 26px rgba(22,50,79,.28)}
+.hero::before{content:"";position:absolute;inset:auto -70px -120px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(217,192,138,.38),transparent 70%)}
 .hero>*{position:relative;z-index:1}
-.dateline{margin:0;font-family:var(--sans);font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fef08a;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.hero h1{margin:4px 0 2px;font-family:var(--serif);font-weight:800;font-size:clamp(2.7rem,10vw,4.6rem);line-height:1.02;letter-spacing:.01em;text-shadow:0 3px 0 rgba(190,24,93,.55),0 8px 24px rgba(0,0,0,.35)}
-.ornament{color:#fde68a;letter-spacing:.5em;margin:6px 0 8px;font-size:1.05rem}
-.hero .subtitle{margin:0 auto;max-width:600px;font-size:1.12rem;font-style:italic;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.dateline{margin:0;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+.hero h1{margin:4px 0 2px;font-family:var(--serif);font-weight:800;font-size:clamp(2.7rem,10vw,4.6rem);line-height:1.02;letter-spacing:.01em}
+.ornament{color:var(--gold-soft);letter-spacing:.5em;margin:6px 0 8px;font-size:1.05rem}
+.hero .subtitle{margin:0 auto;max-width:600px;font-size:1.12rem;font-style:italic;color:#e8eff5}
 .scene{position:relative;height:118px;max-width:620px;margin:6px auto 0}
 .sun{position:absolute;left:7%;top:6px;width:96px;height:96px;border:0;background:none;padding:0}
 .sun .rays{position:absolute;inset:0;animation:spin 40s linear infinite}
-.sun .rays i{position:absolute;left:50%;top:50%;width:5px;height:22px;margin:-48px 0 0 -2.5px;border-radius:3px;background:#fde047;transform-origin:2.5px 48px}
-.sun .rays i:nth-child(3n){background:#fb923c}.sun .rays i:nth-child(3n+1){background:#facc15}.sun .rays i:nth-child(4n){background:#f472b6}
-.sun .face{animation:bob 5s ease-in-out infinite;position:absolute;inset:19px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fef08a,#facc15 45%,#f97316 100%);border:3px solid #fff7ed;display:flex;align-items:center;justify-content:center;font-size:30px;color:#9a3412;box-shadow:0 0 34px rgba(250,204,21,.9)}
+.sun .rays i{position:absolute;left:50%;top:50%;width:5px;height:22px;margin:-48px 0 0 -2.5px;border-radius:3px;background:var(--gold-soft);transform-origin:2.5px 48px}
+.sun .face{animation:bob 5s ease-in-out infinite;position:absolute;inset:19px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f3e2b3,#e3c878 55%,#c9a24b 100%);border:3px solid #f7efdb;display:flex;align-items:center;justify-content:center;font-size:30px;color:#7a5c14;box-shadow:0 0 24px rgba(217,192,138,.55)}
 .sun.party .face{animation:party .9s ease}
-.cloud{position:absolute;border:0;background:none;padding:0;font-size:68px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.cloud{position:absolute;border:0;background:none;padding:0;font-size:68px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
 .cloud.c1{right:9%;top:4px}
 .cloud.c1 span{display:inline-block;animation:drift 8s ease-in-out infinite alternate}
 .cloud.c2{left:40%;top:56px;font-size:48px;opacity:.9;animation:drift 10s ease-in-out infinite alternate-reverse}
@@ -69,155 +63,124 @@ button{font:inherit;cursor:pointer}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .drop{position:absolute;font-size:20px;pointer-events:none;animation:fall 1.1s ease-in forwards}
 @keyframes fall{to{transform:translateY(88px);opacity:0}}
-.star{position:absolute;font-size:22px;color:#fde047;pointer-events:none;animation:pop 1.1s ease-out forwards}
+.star{position:absolute;font-size:22px;color:var(--gold-soft);pointer-events:none;animation:pop 1.1s ease-out forwards}
 @keyframes pop{0%{transform:scale(.4);opacity:1}100%{transform:translateY(-52px) scale(1.4) rotate(35deg);opacity:0}}
-#skyMsg{min-height:1.6em;font-weight:700;font-style:italic;font-size:1.05rem;color:#fef9c3;margin:8px 0 0;text-shadow:0 1px 8px rgba(0,0,0,.4)}
-.hint{font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:.06em;color:#e0f2fe;margin:2px 0 0}
+#skyMsg{min-height:1.6em;font-weight:700;font-style:italic;font-size:1.05rem;color:#f3e8cd;margin:8px 0 0}
+.hint{font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:#c8d8e4;margin:2px 0 0}
 /* Secções */
 h2{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:32px 0 12px;color:var(--ink)}
-section{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 22px 24px;margin:20px 0}
-section::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:var(--rainbow)}
-section h2{margin-top:0;padding-bottom:10px;border-bottom:4px solid transparent;border-image:var(--rainbow) 1}
+section{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px 24px;margin:20px 0}
+section h2{margin-top:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
 section h3{font-family:var(--serif)}
 .lead{color:var(--muted);margin-top:2px;font-style:italic}
 /* Pesquisa e cidades por região */
-.citySearch{width:100%;font:inherit;font-style:italic;padding:13px 16px;border:3px solid #38bdf8;border-radius:999px;background:#f0f9ff;color:#0c4a6e;margin:4px 0 6px;min-height:52px;box-shadow:inset 0 2px 8px rgba(2,132,199,.15)}
-@media (prefers-color-scheme: dark){ .citySearch{background:#0c1445;color:#f0f9ff} }
+.citySearch{width:100%;font:inherit;font-style:italic;padding:13px 16px;border:2px solid var(--sky);border-radius:999px;background:#fff;color:var(--navy);margin:4px 0 6px;min-height:52px}
+@media (prefers-color-scheme: dark){ .citySearch{background:#12202f;color:#eef4f9} }
 .citySearch::placeholder{color:var(--muted)}
-.regionName{display:inline-block;font-family:var(--sans);font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:22px 0 10px;padding:6px 16px;border-radius:999px;background:var(--sky);box-shadow:var(--shadow)}
+.regionName{display:inline-block;font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:22px 0 10px;padding:6px 16px;border-radius:999px;background:var(--navy)}
 .cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:10px}
-.cityBtn{border:2px solid var(--line);border-top:7px solid var(--sky);border-radius:12px;padding:12px 14px;background:#f0f9ff;color:#0c4a6e;font-family:var(--serif);font-weight:700;font-size:1.12rem;text-align:left;min-height:64px;transition:transform .15s,box-shadow .15s}
-@media (prefers-color-scheme: dark){ .cityBtn{background:#1e3a8a;color:#f0f9ff} }
-.cityBtn small{display:block;font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
-.cityBtn:hover{box-shadow:0 8px 18px rgba(2,132,199,.3)}
+.cityBtn{border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:12px;padding:12px 14px;background:#f7fafc;color:var(--navy);font-family:var(--serif);font-weight:700;font-size:1.12rem;text-align:left;min-height:64px;transition:box-shadow .15s,transform .15s}
+@media (prefers-color-scheme: dark){ .cityBtn{background:#243b52;color:#eef4f9} }
+.cityBtn small{display:block;font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.cityBtn:hover{box-shadow:0 6px 14px rgba(27,58,92,.16)}
 .cityBtn:active{transform:scale(.97)}
-.cityBtn[aria-pressed="true"]{background:linear-gradient(135deg,#0284c7,#7c3aed 60%,#db2777);color:#fff;border-color:#fff;box-shadow:0 10px 24px rgba(124,58,237,.45)}
-.cityBtn[aria-pressed="true"] small{color:#fde68a}
-/* Uma cor para cada região */
-.regionGroup:nth-child(1) .regionName{background:linear-gradient(90deg,#16a34a,#0d9488)}
-.regionGroup:nth-child(1) .cityBtn{border-top-color:#16a34a;background:#f0fdf4}
-.regionGroup:nth-child(2) .regionName{background:linear-gradient(90deg,#ea580c,#f59e0b)}
-.regionGroup:nth-child(2) .cityBtn{border-top-color:#ea580c;background:#fff7ed}
-.regionGroup:nth-child(3) .regionName{background:linear-gradient(90deg,#0284c7,#2563eb)}
-.regionGroup:nth-child(3) .cityBtn{border-top-color:#0284c7;background:#f0f9ff}
-.regionGroup:nth-child(4) .regionName{background:linear-gradient(90deg,#b45309,#eab308)}
-.regionGroup:nth-child(4) .cityBtn{border-top-color:#d97706;background:#fefce8}
-.regionGroup:nth-child(5) .regionName{background:linear-gradient(90deg,#e11d48,#f97316)}
-.regionGroup:nth-child(5) .cityBtn{border-top-color:#e11d48;background:#fff1f2}
-.regionGroup:nth-child(6) .regionName{background:linear-gradient(90deg,#0d9488,#06b6d4)}
-.regionGroup:nth-child(6) .cityBtn{border-top-color:#0d9488;background:#f0fdfa}
-.regionGroup:nth-child(7) .regionName{background:linear-gradient(90deg,#7c3aed,#db2777)}
-.regionGroup:nth-child(7) .cityBtn{border-top-color:#7c3aed;background:#faf5ff}
-@media (prefers-color-scheme: dark){ .regionGroup .cityBtn{background:#1e3a8a;color:#f0f9ff} .regionGroup .cityBtn small{color:#bae6fd} }
-.regionGroup .cityBtn[aria-pressed="true"]{background:linear-gradient(135deg,#0284c7,#7c3aed 60%,#db2777);color:#fff}
+.cityBtn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);border-top-color:var(--gold);box-shadow:0 8px 18px rgba(27,58,92,.3)}
+.cityBtn[aria-pressed="true"] small{color:var(--gold-soft)}
 .cityNone{font-style:italic;color:var(--muted);text-align:center;padding:14px 0 4px}
 /* Tempo agora */
-.nowCard{position:relative;overflow:hidden;border:3px solid #fff;border-radius:22px;padding:26px 24px;color:#fff;background:linear-gradient(140deg,#0284c7 0%,#2563eb 35%,#7c3aed 68%,#db2777 100%);box-shadow:0 16px 38px rgba(124,58,237,.4)}
-.nowCard::after{content:"";position:absolute;top:-70px;right:-50px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.9),rgba(249,115,22,.4) 55%,transparent 72%);pointer-events:none}
-.nowTop{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;border-bottom:2px solid rgba(253,224,71,.7);padding-bottom:14px}
-.nowCity{font-family:var(--serif);font-size:2rem;font-weight:800;margin:0;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-.nowDesc{font-size:1.15rem;font-style:italic;margin:2px 0 0;color:#fef9c3}
-.bigIcon{font-size:88px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));border:0;background:none;padding:4px}
+.nowCard{position:relative;overflow:hidden;border:1px solid var(--navy);border-radius:20px;padding:26px 24px;color:#fff;background:linear-gradient(150deg,#16324f 0%,var(--navy) 55%,var(--navy2) 100%);box-shadow:0 12px 28px rgba(22,50,79,.3)}
+.nowCard::after{content:"";position:absolute;top:-80px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,192,138,.35),transparent 70%);pointer-events:none}
+.nowTop{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;border-bottom:1px solid rgba(217,192,138,.6);padding-bottom:14px}
+.nowCity{font-family:var(--serif);font-size:2rem;font-weight:800;margin:0;line-height:1.1}
+.nowDesc{font-size:1.15rem;font-style:italic;margin:2px 0 0;color:#e8eff5}
+.bigIcon{font-size:88px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));border:0;background:none;padding:4px}
 .bigIcon span{display:inline-block;animation:bob 5s ease-in-out infinite}
-.bigTemp{font-family:var(--serif);font-size:clamp(3.8rem,16vw,5.8rem);font-weight:800;line-height:1;color:#fef08a;text-shadow:0 3px 0 rgba(190,24,93,.6),0 10px 26px rgba(0,0,0,.4)}
+.bigTemp{font-family:var(--serif);font-size:clamp(3.8rem,16vw,5.8rem);font-weight:800;line-height:1;color:#f3e8cd}
 .stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:18px}
-.stat{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);border-radius:14px;padding:12px;text-align:center}
-.stat:nth-child(5n+1){background:rgba(249,115,22,.45)}
-.stat:nth-child(5n+2){background:rgba(6,182,212,.45)}
-.stat:nth-child(5n+3){background:rgba(34,197,94,.42)}
-.stat:nth-child(5n+4){background:rgba(236,72,153,.42)}
-.stat:nth-child(5n){background:rgba(234,179,8,.45)}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:12px;text-align:center}
 .stat .e{font-size:24px;display:block}
 .stat b{font-size:1.25rem;display:block;font-family:var(--serif);color:#fff}
-.stat span{font-family:var(--sans);font-size:.82rem;font-weight:700;color:#fff}
-.advice{position:relative;z-index:1;margin-top:16px;background:linear-gradient(90deg,#fef08a,#fed7aa,#fbcfe8);color:#7c2d12;border:3px solid #fff;border-radius:14px;padding:14px 16px;font-size:1.05rem;font-style:italic}
+.stat span{font-family:var(--sans);font-size:.82rem;font-weight:600;color:#e8eff5}
+.advice{position:relative;z-index:1;margin-top:16px;background:#fdf8ec;color:#5c4a1e;border:1px solid var(--gold-soft);border-radius:14px;padding:14px 16px;font-size:1.05rem;font-style:italic}
 .actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.bigBtn{border-radius:999px;padding:14px 22px;font-family:var(--sans);font-size:1rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;min-height:54px;box-shadow:var(--shadow);transition:transform .15s}
+.bigBtn{border-radius:999px;padding:14px 22px;font-family:var(--sans);font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;min-height:54px;box-shadow:var(--shadow);transition:transform .15s}
 .bigBtn:active{transform:scale(.97)}
-.btnSun{background:linear-gradient(90deg,#f59e0b,#f97316,#ef4444);border:3px solid #fff;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
-.btnWhite{background:rgba(255,255,255,.18);border:3px solid #fff;color:#fff}
+.btnSun{background:var(--gold);border:2px solid var(--gold-soft);color:#fff}
+.btnWhite{background:rgba(255,255,255,.14);border:2px solid #fff;color:#fff}
 section .btnWhite,footer .btnWhite{background:var(--card);border-color:var(--sky);color:var(--ink)}
-.updated{position:relative;z-index:1;margin:12px 2px 0;font-family:var(--sans);font-size:.88rem;font-weight:700;color:#fef9c3}
+.updated{position:relative;z-index:1;margin:12px 2px 0;font-family:var(--sans);font-size:.88rem;font-weight:600;color:#dbe7f0}
 .loading,.errorBox{text-align:center;font-size:1.12rem;font-weight:700;font-style:italic;padding:26px 10px}
-.errorBox{background:#ffe4e6;color:#881337;border:3px solid #f43f5e;border-radius:14px}
-@media (prefers-color-scheme: dark){ .errorBox{background:#4c0519;color:#fecdd3} }
+.errorBox{background:#fbeeee;color:#7a2e2e;border:2px solid #c98a8a;border-radius:14px}
+@media (prefers-color-scheme: dark){ .errorBox{background:#3d2222;color:#f0d5d5} }
 .spinIcon{display:inline-block;animation:spin 1.6s linear infinite;font-size:40px;font-style:normal}
 /* Gráficos e horas */
-.chartWrap{background:linear-gradient(180deg,#f0f9ff,#fefce8);border:2px solid #7dd3fc;border-radius:14px;padding:12px 8px 4px;color:#475569}
-@media (prefers-color-scheme: dark){ .chartWrap{background:linear-gradient(180deg,#172554,#3b0764);color:#bae6fd;border-color:#2563eb} }
+.chartWrap{background:#f2f7fb;border:1px solid var(--line);border-radius:14px;padding:12px 8px 4px;color:var(--muted)}
+@media (prefers-color-scheme: dark){ .chartWrap{background:#16283a;color:#b8c9d8} }
 .hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px;margin-top:14px}
-.hour{border:2px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px;font:inherit;color:#172554;cursor:pointer;transition:transform .15s}
-.hour:nth-child(6n+1){background:#ffe4e6}.hour:nth-child(6n+2){background:#ffedd5}
-.hour:nth-child(6n+3){background:#fef9c3}.hour:nth-child(6n+4){background:#dcfce7}
-.hour:nth-child(6n+5){background:#cffafe}.hour:nth-child(6n){background:#ede9fe}
-@media (prefers-color-scheme: dark){ .hour{color:#f0f9ff} .hour:nth-child(n){background:#1e3a8a} }
+.hour{border:1px solid var(--line);background:#f7fafc;border-radius:14px;text-align:center;padding:10px 4px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s}
+@media (prefers-color-scheme: dark){ .hour{background:#243b52} }
 .hour:active{transform:scale(.95)}
-.hour[aria-pressed="true"]{outline:4px solid #ec4899;outline-offset:1px;background:linear-gradient(180deg,#fef08a,#fbcfe8);color:#831843}
+.hour[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:1px;background:#fdf8ec;color:#5c4a1e}
+@media (prefers-color-scheme: dark){ .hour[aria-pressed="true"]{background:#3d3520;color:#f3e8cd} }
 .hour .e{font-size:28px;display:block}
 .hour b{font-size:1.12rem;font-family:var(--serif)}
-.hour span{display:block;font-family:var(--sans);font-size:.82rem;color:var(--muted);font-weight:700}
+.hour span{display:block;font-family:var(--sans);font-size:.82rem;color:var(--muted);font-weight:600}
 .hour[aria-pressed="true"] span{color:inherit}
 .chartTitle{font-family:var(--serif);font-weight:700;font-size:1.12rem;margin:18px 2px 8px}
 .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.hl{border:3px solid #fff;border-radius:16px;padding:16px 12px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px;font-weight:700}
+.hl{border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:16px 12px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px;font-weight:700}
 .hl:active{transform:scale(.97)}
 .hl .e{font-size:32px;display:block;line-height:1.2}
 .hl b{font-size:1.3rem;display:block;font-family:var(--serif)}
 .hl span{font-family:var(--sans);font-size:.88rem;color:#fff;display:block}
 /* Dias e todas as cidades */
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
-.day{border:3px solid #fff;border-radius:18px;text-align:center;padding:16px 8px;color:#fff;box-shadow:var(--shadow);font:inherit;cursor:pointer;transition:transform .15s;width:100%}
+.day{border:1px solid rgba(255,255,255,.35);border-radius:18px;text-align:center;padding:16px 8px;color:#fff;box-shadow:var(--shadow);font:inherit;cursor:pointer;transition:transform .15s;width:100%}
 .day:active{transform:scale(.97)}
-.day[aria-pressed="true"]{outline:4px solid #facc15;outline-offset:2px}
+.day[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:2px}
 .day .e{font-size:42px;display:block;line-height:1.15}
 .day b{font-family:var(--serif);font-size:1.05rem;text-transform:capitalize}
-.day .temps{font-family:var(--serif);font-size:1.25rem;font-weight:800;color:#fef08a}
-.day span{display:block;font-family:var(--sans);font-size:.85rem;font-weight:700;color:#fff}
+.day .temps{font-family:var(--serif);font-size:1.25rem;font-weight:800;color:#f3e8cd}
+.day span{display:block;font-family:var(--sans);font-size:.85rem;font-weight:600;color:#e8eff5}
 .allGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .allGrid .errorBox,.allGrid .loading{grid-column:1/-1}
-.mini{border:3px solid #fff;border-radius:18px;padding:16px 10px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px;font:inherit;cursor:pointer}
+.mini{border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:16px 10px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px;font:inherit;cursor:pointer}
 .mini:active{transform:scale(.97)}
 .mini .e{font-size:40px;display:block;line-height:1.2}
 .mini b{font-family:var(--serif);font-size:1.12rem}
-.mini .t{font-family:var(--serif);font-size:1.65rem;font-weight:800;display:block;color:#fef08a}
-.mini span{font-family:var(--sans);font-size:.85rem;font-weight:700;color:#fff;display:block}
+.mini .t{font-family:var(--serif);font-size:1.65rem;font-weight:800;display:block;color:#f3e8cd}
+.mini span{font-family:var(--sans);font-size:.85rem;font-weight:600;color:#e8eff5;display:block}
 /* Detalhes */
-.detailPanel{margin-top:16px;background:linear-gradient(135deg,#fef9c3,#ffedd5 45%,#fce7f3);color:#831843;border:3px solid #f59e0b;border-radius:18px;padding:18px}
-@media (prefers-color-scheme: dark){ .detailPanel{background:linear-gradient(135deg,#713f12,#831843);color:#fef9c3} }
+.detailPanel{margin-top:16px;background:#f2f7fb;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:18px}
+@media (prefers-color-scheme: dark){ .detailPanel{background:#16283a} }
 .detailPanel h3{margin:0 0 4px;font-size:1.4rem}
-.detailPanel .sub{margin:0 0 12px;font-style:italic;opacity:.92}
+.detailPanel .sub{margin:0 0 12px;font-style:italic;color:var(--muted)}
 .detailGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
-.dstat{background:rgba(255,255,255,.8);border:2px solid #38bdf8;border-radius:14px;padding:10px;text-align:center;color:#0c4a6e}
-.dstat:nth-child(4n+1){border-color:#f43f5e}.dstat:nth-child(4n+2){border-color:#f59e0b}
-.dstat:nth-child(4n+3){border-color:#22c55e}.dstat:nth-child(4n){border-color:#8b5cf6}
-@media (prefers-color-scheme: dark){ .dstat{background:rgba(255,255,255,.14);color:#f0f9ff} }
+.dstat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;color:var(--ink)}
 .dstat .e{font-size:24px;display:block}
 .dstat b{font-size:1.15rem;display:block;font-family:var(--serif)}
-.dstat span{font-family:var(--sans);font-size:.82rem;font-weight:700;opacity:.92}
+.dstat span{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--muted)}
 .windArrow{display:inline-block;font-weight:900}
 /* Quiz e curiosidades */
-.score{display:inline-block;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);border:3px solid #fff;color:#fff;font-family:var(--sans);font-weight:800;border-radius:999px;padding:6px 16px;font-size:.95rem;letter-spacing:.05em;box-shadow:var(--shadow)}
+.score{display:inline-block;background:var(--navy);border:2px solid var(--gold-soft);color:#fff;font-family:var(--sans);font-weight:700;border-radius:999px;padding:6px 16px;font-size:.95rem;letter-spacing:.05em;box-shadow:var(--shadow)}
 .quizQ{font-family:var(--serif);font-size:1.3rem;font-weight:700;margin:14px 0}
 .opts{display:grid;gap:12px}
-.opt{border:3px solid var(--line);color:#172554;border-radius:14px;padding:15px 16px;font-size:1.05rem;font-weight:600;text-align:left;min-height:56px}
-.opt:nth-child(1){background:#e0f2fe;border-color:#38bdf8}
-.opt:nth-child(2){background:#fef9c3;border-color:#facc15}
-.opt:nth-child(3){background:#fce7f3;border-color:#f472b6}
-.opt:hover{box-shadow:0 8px 18px rgba(2,132,199,.28)}
-.opt.right{background:#bbf7d0;border-color:#16a34a;color:#14532d}
-.opt.wrong{background:#fecdd3;border-color:#e11d48;color:#881337}
-@media (prefers-color-scheme: dark){ .opt{color:#f0f9ff} .opt:nth-child(n){background:#1e3a8a} .opt.right{background:#14532d;color:#bbf7d0} .opt.wrong{background:#881337;color:#fecdd3} }
+.opt{border:2px solid var(--line);background:#f7fafc;color:var(--ink);border-radius:14px;padding:15px 16px;font-size:1.05rem;font-weight:600;text-align:left;min-height:56px}
+.opt:hover{box-shadow:0 6px 14px rgba(27,58,92,.14)}
+.opt.right{background:#e3efe0;border-color:#7fa87a;color:#2f4d2a}
+.opt.wrong{background:#f6e3e3;border-color:#c98a8a;color:#6e2b2b}
+@media (prefers-color-scheme: dark){ .opt{background:#243b52} .opt.right{background:#2c4429;color:#d3e8cf} .opt.wrong{background:#4a2b2b;color:#f0d5d5} }
 .feedback{min-height:1.6em;font-weight:700;font-style:italic;font-size:1.05rem;margin:12px 0}
-.fact{font-size:1.18rem;font-style:italic;background:linear-gradient(135deg,#cffafe,#dcfce7 45%,#fef9c3);border:3px solid #2dd4bf;border-radius:16px;padding:18px;color:#134e4a}
-@media (prefers-color-scheme: dark){ .fact{background:linear-gradient(135deg,#164e63,#14532d);color:#f0fdfa} }
-.confetti{position:fixed;top:-30px;font-size:24px;color:#f59e0b;pointer-events:none;z-index:50;animation:confFall 2.6s ease-in forwards}
+.fact{font-size:1.18rem;font-style:italic;background:#f2f7fb;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:18px;color:var(--ink)}
+@media (prefers-color-scheme: dark){ .fact{background:#16283a} }
+.confetti{position:fixed;top:-30px;font-size:24px;color:var(--gold);pointer-events:none;z-index:50;animation:confFall 2.6s ease-in forwards}
 @keyframes confFall{to{transform:translateY(105vh) rotate(420deg);opacity:.15}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .steps ol{margin:8px 0 0;padding-left:26px;font-size:1.05rem}
 .steps li{margin:8px 0}
-.steps h3{color:var(--sky)}
-.steps>div:nth-child(2) h3{color:var(--pink)}
-footer{text-align:center;padding:26px 10px 6px;font-family:var(--serif);font-size:1.1rem;font-weight:700;border-top:8px solid transparent;border-image:var(--rainbow) 1;margin-top:26px}
+.steps h3{color:var(--navy)}
+@media (prefers-color-scheme: dark){ .steps h3{color:#eef4f9} }
+footer{text-align:center;padding:26px 10px 6px;font-family:var(--serif);font-size:1.1rem;font-weight:700;border-top:4px double var(--gold-soft);margin-top:26px}
 footer .src{font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--muted);margin-top:4px}
 footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 @media (max-width:560px){ section{padding:20px 16px} .cities{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))} }
@@ -232,7 +195,7 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
   <header class="hero">
     <p class="dateline" id="dateline">Portugal · Continente, Madeira e Açores</p>
     <h1>Meteorologia</h1>
-    <div class="ornament" aria-hidden="true">🌈 — ✦ ☀️ ✦ — 🌈</div>
+    <div class="ornament" aria-hidden="true">— ✦ ☀ ✦ —</div>
     <p class="subtitle">O boletim do tempo de Portugal, cidade a cidade, com calma e clareza.</p>
     <div class="scene" id="scene">
       <button class="sun" id="sunBtn" type="button" aria-label="Tocar no sol">
@@ -334,32 +297,32 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 <script>
 "use strict";
 var CITIES = [
-  {name:"Lisboa",          lat:38.7223, lon:-9.1393,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#0284c7,#2563eb)"},
-  {name:"Porto",           lat:41.1579, lon:-8.6291,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#16a34a,#0d9488)"},
-  {name:"Coimbra",         lat:40.2033, lon:-8.4103,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#ea580c,#f59e0b)"},
-  {name:"Braga",           lat:41.5454, lon:-8.4265,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#7c3aed,#db2777)"},
-  {name:"Faro",            lat:37.0194, lon:-7.9304,  tz:"Europe/Lisbon",    region:"Algarve",                color:"linear-gradient(150deg,#e11d48,#f97316)"},
-  {name:"Funchal",         lat:32.6669, lon:-16.9241, tz:"Atlantic/Madeira", region:"Madeira",                color:"linear-gradient(150deg,#0d9488,#06b6d4)"},
-  {name:"Ponta Delgada",   lat:37.7412, lon:-25.6756, tz:"Atlantic/Azores",  region:"Açores",                 color:"linear-gradient(150deg,#2563eb,#7c3aed)"},
-  {name:"Viana do Castelo",lat:41.6918, lon:-8.8345,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#0891b2,#22c55e)"},
-  {name:"Vila Real",       lat:41.3006, lon:-7.7441,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#b45309,#eab308)"},
-  {name:"Bragança",        lat:41.8061, lon:-6.7567,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#9333ea,#ec4899)"},
-  {name:"Aveiro",          lat:40.6405, lon:-8.6538,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#0284c7,#06b6d4)"},
-  {name:"Viseu",           lat:40.6566, lon:-7.9125,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#65a30d,#16a34a)"},
-  {name:"Guarda",          lat:40.5373, lon:-7.2679,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#4f46e5,#0284c7)"},
-  {name:"Castelo Branco",  lat:39.8222, lon:-7.4909,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#c2410c,#eab308)"},
-  {name:"Leiria",          lat:39.7436, lon:-8.8071,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#059669,#84cc16)"},
-  {name:"Santarém",        lat:39.2362, lon:-8.6860,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#d97706,#f43f5e)"},
-  {name:"Setúbal",         lat:38.5244, lon:-8.8882,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#0369a1,#0d9488)"},
-  {name:"Évora",           lat:38.5714, lon:-7.9135,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#be123c,#ea580c)"},
-  {name:"Beja",            lat:38.0156, lon:-7.8652,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#a16207,#ea580c)"},
-  {name:"Portalegre",      lat:39.2967, lon:-7.4317,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#15803d,#65a30d)"},
-  {name:"Porto Santo",     lat:33.0600, lon:-16.3350, tz:"Atlantic/Madeira", region:"Madeira",                color:"linear-gradient(150deg,#db2777,#f59e0b)"},
-  {name:"Angra do Heroísmo",lat:38.6548, lon:-27.2150, tz:"Atlantic/Azores", region:"Açores",                 color:"linear-gradient(150deg,#1d4ed8,#9333ea)"},
-  {name:"Horta",           lat:38.5345, lon:-28.6297, tz:"Atlantic/Azores",  region:"Açores",                 color:"linear-gradient(150deg,#7e22ce,#2563eb)"}
+  {name:"Lisboa",          lat:38.7223, lon:-9.1393,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Porto",           lat:41.1579, lon:-8.6291,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Coimbra",         lat:40.2033, lon:-8.4103,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Braga",           lat:41.5454, lon:-8.4265,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Faro",            lat:37.0194, lon:-7.9304,  tz:"Europe/Lisbon",    region:"Algarve",                color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Funchal",         lat:32.6669, lon:-16.9241, tz:"Atlantic/Madeira", region:"Madeira",                color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Ponta Delgada",   lat:37.7412, lon:-25.6756, tz:"Atlantic/Azores",  region:"Açores",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Viana do Castelo",lat:41.6918, lon:-8.8345,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Vila Real",       lat:41.3006, lon:-7.7441,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Bragança",        lat:41.8061, lon:-6.7567,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Aveiro",          lat:40.6405, lon:-8.6538,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Viseu",           lat:40.6566, lon:-7.9125,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Guarda",          lat:40.5373, lon:-7.2679,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Castelo Branco",  lat:39.8222, lon:-7.4909,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Leiria",          lat:39.7436, lon:-8.8071,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Santarém",        lat:39.2362, lon:-8.6860,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Setúbal",         lat:38.5244, lon:-8.8882,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Évora",           lat:38.5714, lon:-7.9135,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Beja",            lat:38.0156, lon:-7.8652,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Portalegre",      lat:39.2967, lon:-7.4317,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Porto Santo",     lat:33.0600, lon:-16.3350, tz:"Atlantic/Madeira", region:"Madeira",                color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
+  {name:"Angra do Heroísmo",lat:38.6548, lon:-27.2150, tz:"Atlantic/Azores", region:"Açores",                 color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
+  {name:"Horta",           lat:38.5345, lon:-28.6297, tz:"Atlantic/Azores",  region:"Açores",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"}
 ];
 var REGIONS = ["Norte","Centro","Lisboa e Vale do Tejo","Alentejo","Algarve","Madeira","Açores"];
-var DAY_COLORS = ["linear-gradient(160deg,#0284c7,#2563eb)","linear-gradient(160deg,#ea580c,#f59e0b)","linear-gradient(160deg,#16a34a,#0d9488)","linear-gradient(160deg,#e11d48,#db2777)","linear-gradient(160deg,#7c3aed,#4f46e5)"];
+var DAY_COLORS = ["linear-gradient(160deg,#1b3a5c,#24567a)","linear-gradient(160deg,#24567a,#3a7ca5)"];
 var current = 0, lastData = null, lastCity = null;
 
 function $(id){ return document.getElementById(id); }
@@ -424,7 +387,7 @@ function advice(cur, rainToday){
       s.className = "star"; s.textContent = emojis[i % emojis.length];
       s.style.left = (8 + Math.random()*80) + "%";
       s.style.top = (10 + Math.random()*60) + "px";
-      s.style.color = ["#fde047","#fb923c","#f472b6","#7dd3fc","#86efac"][i % 5];
+      s.style.color = ["#d9c08a","#f3e8cd","#a87f2d","#c8d8e4"][i % 4];
       scene.appendChild(s);
       (function(el){ setTimeout(function(){ el.remove(); }, 1200); })(s);
     }
@@ -456,7 +419,7 @@ function confetti(){
     var c = document.createElement("span");
     c.className = "confetti"; c.textContent = em[i % em.length];
     c.style.left = (Math.random()*96) + "vw";
-    c.style.color = ["#ef4444","#f97316","#eab308","#22c55e","#06b6d4","#3b82f6","#8b5cf6","#ec4899"][i % 8];
+    c.style.color = ["#a87f2d","#d9c08a","#24567a","#3a7ca5"][i % 4];
     c.style.animationDelay = (Math.random()*0.7) + "s";
     document.body.appendChild(c);
     (function(el){ setTimeout(function(){ el.remove(); }, 3600); })(c);
@@ -552,7 +515,7 @@ function renderNow(c, d){
   $("speakBtn").addEventListener("click", speakWeather);
   $("hoursBtn").addEventListener("click", function(){ $("h-horas").scrollIntoView({behavior:"smooth"}); });
   $("bigIcon").addEventListener("click", function(){
-    var msgs = ["😄 Olá! Eu mostro o tempo de " + c.name + "!","🌈 Toca nos botões das cidades para viajares por Portugal!","⭐ Estás a fazer um ótimo trabalho a ver o tempo!"];
+    var msgs = ["😄 Olá! Eu mostro o tempo de " + c.name + "!","🌤️ Toca nos botões das cidades para viajares por Portugal!","⭐ Estás a fazer um ótimo trabalho a ver o tempo!"];
     $("skyMsg").textContent = msgs[Math.floor(Math.random()*msgs.length)];
     confetti();
     window.scrollTo({top:0, behavior:"smooth"});
@@ -577,7 +540,7 @@ function lineChart(vals, times, dayIdx, curHour, color, fill, unit, label){
       labels += '<text x="'+X(k).toFixed(1)+'" y="'+(Y(v)-12).toFixed(1)+'" text-anchor="middle" font-size="16" font-weight="800" fill="'+color+'">'+r0(v)+unit+'</text>';
       dots += '<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="5" fill="#f59e0b" stroke="#fff" stroke-width="2"/>';
     }
-    if (h === curHour) dots += '<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="9" fill="none" stroke="#ec4899" stroke-width="3.5"/>';
+    if (h === curHour) dots += '<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="9" fill="none" stroke="#a87f2d" stroke-width="3.5"/>';
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+label+': entre '+r0(rawMin)+' e '+r0(rawMax)+' '+unit+'">' +
     '<path d="'+area+'" fill="'+fill+'"/>' +
@@ -622,16 +585,16 @@ function renderHours(c, d){
   function hourOf(i){ return parseInt(times[i].slice(11,13),10) + "h"; }
   var rainProb = h.precipitation_probability[rainI];
   $("highlightsBox").innerHTML =
-    '<button type="button" class="hl" data-i="'+hotI+'" style="background:linear-gradient(140deg,#dc2626,#f97316)"><span class="e">🔥</span><span>Hora mais quente</span><b>'+hourOf(hotI)+' · '+r0(h.temperature_2m[hotI])+'°C</b><span>toca para ver</span></button>' +
-    '<button type="button" class="hl" data-i="'+windI+'" style="background:linear-gradient(140deg,#0284c7,#06b6d4)"><span class="e">💨</span><span>Hora com mais vento</span><b>'+hourOf(windI)+' · '+r0(h.wind_speed_10m[windI])+' km/h</b><span>toca para ver</span></button>' +
-    '<button type="button" class="hl" data-i="'+rainI+'" style="background:linear-gradient(140deg,#059669,#22c55e)"><span class="e">🌧️</span><span>Maior chance de chuva</span><b>'+hourOf(rainI)+(rainProb==null?"":" · "+r0(rainProb)+"%")+'</b><span>toca para ver</span></button>';
+    '<button type="button" class="hl" data-i="'+hotI+'" style="background:linear-gradient(140deg,#9c5a2e,#b57a45)"><span class="e">🔥</span><span>Hora mais quente</span><b>'+hourOf(hotI)+' · '+r0(h.temperature_2m[hotI])+'°C</b><span>toca para ver</span></button>' +
+    '<button type="button" class="hl" data-i="'+windI+'" style="background:linear-gradient(140deg,#24567a,#3a7ca5)"><span class="e">💨</span><span>Hora com mais vento</span><b>'+hourOf(windI)+' · '+r0(h.wind_speed_10m[windI])+' km/h</b><span>toca para ver</span></button>' +
+    '<button type="button" class="hl" data-i="'+rainI+'" style="background:linear-gradient(140deg,#4a6b57,#62856f)"><span class="e">🌧️</span><span>Maior chance de chuva</span><b>'+hourOf(rainI)+(rainProb==null?"":" · "+r0(rainProb)+"%")+'</b><span>toca para ver</span></button>';
   var hlBtns = $("highlightsBox").querySelectorAll(".hl");
   for (var k=0;k<hlBtns.length;k++) hlBtns[k].addEventListener("click", function(){
     renderHourDetail(c, d, parseInt(this.getAttribute("data-i"),10));
     $("hourDetail").scrollIntoView({behavior:"smooth", block:"center"});
   });
-  $("chartBox").innerHTML = lineChart(dayIdx.map(function(i){return h.temperature_2m[i];}), times, dayIdx, curHour, "#ea580c", "rgba(249,115,22,.28)", "°", "Gráfico das temperaturas de hoje em " + c.name);
-  $("windChartBox").innerHTML = lineChart(dayIdx.map(function(i){return h.wind_speed_10m[i];}), times, dayIdx, curHour, "#0284c7", "rgba(6,182,212,.28)", " km/h", "Gráfico do vento de hoje em " + c.name);
+  $("chartBox").innerHTML = lineChart(dayIdx.map(function(i){return h.temperature_2m[i];}), times, dayIdx, curHour, "#a87f2d", "rgba(168,127,45,.22)", "°", "Gráfico das temperaturas de hoje em " + c.name);
+  $("windChartBox").innerHTML = lineChart(dayIdx.map(function(i){return h.wind_speed_10m[i];}), times, dayIdx, curHour, "#3a7ca5", "rgba(58,124,165,.22)", " km/h", "Gráfico do vento de hoje em " + c.name);
   var start = dayIdx[0] + curHour, html = "";
   for (var j=0;j<12 && start+j<times.length;j++){
     var i2 = start+j, h2 = parseInt(times[i2].slice(11,13),10);
