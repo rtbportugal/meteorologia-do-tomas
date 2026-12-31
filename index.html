@@ -34,10 +34,10 @@ button{font:inherit;cursor:pointer}
 .hero p{margin:0 auto;max-width:560px;font-size:1.08rem;font-weight:600;text-shadow:0 1px 6px rgba(0,60,120,.45)}
 .scene{position:relative;height:150px;max-width:640px;margin:0 auto}
 .sun{position:absolute;left:6%;top:8px;width:104px;height:104px;border:0;background:none;padding:0}
-.sun.rays{position:absolute;inset:0;animation:spin 26s linear infinite}
-.sun.rays i{position:absolute;left:50%;top:50%;width:8px;height:26px;margin:-52px 0 0 -4px;border-radius:6px;background:var(--sun);transform-origin:4px 52px}
-.sun.face{animation:bob 4s ease-in-out infinite;position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe97a,#ffd11a 60%,#ffb300);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 34px rgba(255,209,26,.85)}
-.sun.party.face{animation:party.9s ease}
+.sun .rays{position:absolute;inset:0;display:block;animation:spin 26s linear infinite}
+.sun .rays i{position:absolute;left:50%;top:50%;width:8px;height:26px;margin:-52px 0 0 -4px;border-radius:6px;background:var(--sun);transform-origin:4px 52px}
+.sun .face{animation:bob 4s ease-in-out infinite;position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe97a,#ffd11a 60%,#ffb300);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 34px rgba(255,209,26,.85)}
+.sun.party .face{animation:party .9s ease}
 .cloud{position:absolute;border:0;background:none;padding:0;font-size:76px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,60,120,.3))}
 .cloud.c1{right:8%;top:6px}
 .cloud.c1 span{display:inline-block;animation:drift 7s ease-in-out infinite alternate}
