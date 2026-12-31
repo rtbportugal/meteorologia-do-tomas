@@ -4,186 +4,149 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Meteorologia clássica de Portugal: tempo de agora, previsão de hoje por horas e próximos 5 dias em 23 cidades do continente, da Madeira e dos Açores." />
+<meta name="description" content="Meteorologia de Portugal: tempo de agora, previsão de hoje por horas e próximos 5 dias em Lisboa, Porto, Coimbra, Braga, Faro, Funchal e Ponta Delgada." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Meteorologia" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="theme-color" content="#1b3a5c" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#0e74e9" />
 <link rel="icon" type="image/png" href="data:image/png;base64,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" />
 <link rel="apple-touch-icon" href="data:image/png;base64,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" />
 <title>Meteorologia</title>
 <style>
 :root{
-  --navy:#1b3a5c; --navy2:#24567a; --gold:#a87f2d; --gold-soft:#d9c08a;
-  --sky:#3a7ca5; --ink:#1e2a36; --muted:#5b6b7a; --card:#ffffff; --bg:#eef3f7;
-  --line:#d3dee7; --radius:14px;
-  --shadow:0 4px 16px rgba(27,58,92,.10);
-  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --body:"Lora",Georgia,"Times New Roman",serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sky:#0e74e9; --sun:#ffd11a; --orange:#ff8a00;
+  --ink:#12304f; --muted:#4c6a86; --card:#ffffff; --bg:#eaf6ff;
+  --line:#cfe8fb; --good:#16a34a; --bad:#dc2626; --radius:22px;
+  --shadow:0 10px 28px rgba(14,80,150,.16);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --ink:#eef4f9; --muted:#b8c9d8; --card:#1c2f42; --bg:#12202f; --line:#334e66; --shadow:0 4px 16px rgba(0,0,0,.4); }
+  :root{ --ink:#eaf4ff; --muted:#a9c4de; --card:#10283f; --bg:#081a2c; --line:#1e4262; --shadow:0 10px 28px rgba(0,0,0,.45); }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--body);background:linear-gradient(180deg,#e3edf4 0%,var(--bg) 30%,#f7fafc 100%);color:var(--ink);line-height:1.55}
-@media (prefers-color-scheme: dark){ body{background:linear-gradient(180deg,#0e1a27 0%,var(--bg) 40%,#16283a 100%)} }
-body::before{content:"";display:block;height:4px;background:var(--gold)}
-main{max-width:1020px;margin:0 auto;padding:0 16px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:0 16px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-/* Masthead clássico */
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#16324f 0%,var(--navy) 55%,var(--navy2) 100%);color:#fff;text-align:center;padding:26px 18px 36px;margin:0 -16px 24px;border-bottom:4px double var(--gold-soft);box-shadow:0 10px 26px rgba(22,50,79,.28)}
-.hero::before{content:"";position:absolute;inset:auto -70px -120px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(217,192,138,.38),transparent 70%)}
-.hero>*{position:relative;z-index:1}
-.dateline{margin:0;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
-.hero h1{margin:4px 0 2px;font-family:var(--serif);font-weight:800;font-size:clamp(2.7rem,10vw,4.6rem);line-height:1.02;letter-spacing:.01em}
-.ornament{color:var(--gold-soft);letter-spacing:.5em;margin:6px 0 8px;font-size:1.05rem}
-.hero .subtitle{margin:0 auto;max-width:600px;font-size:1.12rem;font-style:italic;color:#e8eff5}
-.scene{position:relative;height:118px;max-width:620px;margin:6px auto 0}
-.sun{position:absolute;left:7%;top:6px;width:96px;height:96px;border:0;background:none;padding:0}
-.sun .rays{position:absolute;inset:0;animation:spin 40s linear infinite}
-.sun .rays i{position:absolute;left:50%;top:50%;width:5px;height:22px;margin:-48px 0 0 -2.5px;border-radius:3px;background:var(--gold-soft);transform-origin:2.5px 48px}
-.sun .face{animation:bob 5s ease-in-out infinite;position:absolute;inset:19px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f3e2b3,#e3c878 55%,#c9a24b 100%);border:3px solid #f7efdb;display:flex;align-items:center;justify-content:center;font-size:30px;color:#7a5c14;box-shadow:0 0 24px rgba(217,192,138,.55)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.hero{position:relative;overflow:hidden;border-radius:0 0 34px 34px;background:linear-gradient(180deg,#0b63c9 0%,#1293ec 55%,#5cc8fb 100%);color:#fff;text-align:center;padding:30px 16px 28px;margin:0 -16px 22px}
+.hero h1{margin:6px 0 4px;font-size:clamp(2.4rem,9vw,4rem);line-height:1.05;text-shadow:0 3px 0 rgba(0,60,120,.35)}
+.hero p{margin:0 auto;max-width:560px;font-size:1.08rem;font-weight:600;text-shadow:0 1px 6px rgba(0,60,120,.45)}
+.scene{position:relative;height:150px;max-width:640px;margin:0 auto}
+.sun{position:absolute;left:6%;top:8px;width:104px;height:104px;border:0;background:none;padding:0}
+.sun .rays{position:absolute;inset:0;animation:spin 26s linear infinite}
+.sun .rays i{position:absolute;left:50%;top:50%;width:8px;height:26px;margin:-52px 0 0 -4px;border-radius:6px;background:var(--sun);transform-origin:4px 52px}
+.sun .face{animation:bob 4s ease-in-out infinite;position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe97a,#ffd11a 60%,#ffb300);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 34px rgba(255,209,26,.85)}
 .sun.party .face{animation:party .9s ease}
-.cloud{position:absolute;border:0;background:none;padding:0;font-size:68px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
-.cloud.c1{right:9%;top:4px}
-.cloud.c1 span{display:inline-block;animation:drift 8s ease-in-out infinite alternate}
-.cloud.c2{left:40%;top:56px;font-size:48px;opacity:.9;animation:drift 10s ease-in-out infinite alternate-reverse}
+.cloud{position:absolute;border:0;background:none;padding:0;font-size:76px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,60,120,.3))}
+.cloud.c1{right:8%;top:6px}
+.cloud.c1 span{display:inline-block;animation:drift 7s ease-in-out infinite alternate}
+.cloud.c2{left:38%;top:64px;font-size:54px;animation:drift 9s ease-in-out infinite alternate-reverse}
 .cloud.rainy span{animation:shake .6s ease}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
-@keyframes party{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.22) rotate(-12deg)}70%{transform:scale(1.12) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+@keyframes party{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.25) rotate(-14deg)}70%{transform:scale(1.15) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.drop{position:absolute;font-size:20px;pointer-events:none;animation:fall 1.1s ease-in forwards}
-@keyframes fall{to{transform:translateY(88px);opacity:0}}
-.star{position:absolute;font-size:22px;color:var(--gold-soft);pointer-events:none;animation:pop 1.1s ease-out forwards}
-@keyframes pop{0%{transform:scale(.4);opacity:1}100%{transform:translateY(-52px) scale(1.4) rotate(35deg);opacity:0}}
-#skyMsg{min-height:1.6em;font-weight:700;font-style:italic;font-size:1.05rem;color:#f3e8cd;margin:8px 0 0}
-.hint{font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:#c8d8e4;margin:2px 0 0}
-/* Secções */
-h2{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:32px 0 12px;color:var(--ink)}
-section{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px 24px;margin:20px 0}
-section h2{margin-top:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
-section h3{font-family:var(--serif)}
-.lead{color:var(--muted);margin-top:2px;font-style:italic}
-/* Pesquisa e cidades por região */
-.citySearch{width:100%;font:inherit;font-style:italic;padding:13px 16px;border:2px solid var(--sky);border-radius:999px;background:#fff;color:var(--navy);margin:4px 0 6px;min-height:52px}
-@media (prefers-color-scheme: dark){ .citySearch{background:#12202f;color:#eef4f9} }
-.citySearch::placeholder{color:var(--muted)}
-.regionName{display:inline-block;font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:22px 0 10px;padding:6px 16px;border-radius:999px;background:var(--navy)}
-.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:10px}
-.cityBtn{border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:12px;padding:12px 14px;background:#f7fafc;color:var(--navy);font-family:var(--serif);font-weight:700;font-size:1.12rem;text-align:left;min-height:64px;transition:box-shadow .15s,transform .15s}
-@media (prefers-color-scheme: dark){ .cityBtn{background:#243b52;color:#eef4f9} }
-.cityBtn small{display:block;font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
-.cityBtn:hover{box-shadow:0 6px 14px rgba(27,58,92,.16)}
-.cityBtn:active{transform:scale(.97)}
-.cityBtn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);border-top-color:var(--gold);box-shadow:0 8px 18px rgba(27,58,92,.3)}
-.cityBtn[aria-pressed="true"] small{color:var(--gold-soft)}
-.cityNone{font-style:italic;color:var(--muted);text-align:center;padding:14px 0 4px}
-/* Tempo agora */
-.nowCard{position:relative;overflow:hidden;border:1px solid var(--navy);border-radius:20px;padding:26px 24px;color:#fff;background:linear-gradient(150deg,#16324f 0%,var(--navy) 55%,var(--navy2) 100%);box-shadow:0 12px 28px rgba(22,50,79,.3)}
-.nowCard::after{content:"";position:absolute;top:-80px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,192,138,.35),transparent 70%);pointer-events:none}
-.nowTop{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;border-bottom:1px solid rgba(217,192,138,.6);padding-bottom:14px}
-.nowCity{font-family:var(--serif);font-size:2rem;font-weight:800;margin:0;line-height:1.1}
-.nowDesc{font-size:1.15rem;font-style:italic;margin:2px 0 0;color:#e8eff5}
-.bigIcon{font-size:88px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));border:0;background:none;padding:4px}
-.bigIcon span{display:inline-block;animation:bob 5s ease-in-out infinite}
-.bigTemp{font-family:var(--serif);font-size:clamp(3.8rem,16vw,5.8rem);font-weight:800;line-height:1;color:#f3e8cd}
-.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:18px}
-.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:12px;text-align:center}
-.stat .e{font-size:24px;display:block}
-.stat b{font-size:1.25rem;display:block;font-family:var(--serif);color:#fff}
-.stat span{font-family:var(--sans);font-size:.82rem;font-weight:600;color:#e8eff5}
-.advice{position:relative;z-index:1;margin-top:16px;background:#fdf8ec;color:#5c4a1e;border:1px solid var(--gold-soft);border-radius:14px;padding:14px 16px;font-size:1.05rem;font-style:italic}
-.actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.bigBtn{border-radius:999px;padding:14px 22px;font-family:var(--sans);font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;min-height:54px;box-shadow:var(--shadow);transition:transform .15s}
-.bigBtn:active{transform:scale(.97)}
-.btnSun{background:var(--gold);border:2px solid var(--gold-soft);color:#fff}
-.btnWhite{background:rgba(255,255,255,.14);border:2px solid #fff;color:#fff}
-section .btnWhite,footer .btnWhite{background:var(--card);border-color:var(--sky);color:var(--ink)}
-.updated{position:relative;z-index:1;margin:12px 2px 0;font-family:var(--sans);font-size:.88rem;font-weight:600;color:#dbe7f0}
-.loading,.errorBox{text-align:center;font-size:1.12rem;font-weight:700;font-style:italic;padding:26px 10px}
-.errorBox{background:#fbeeee;color:#7a2e2e;border:2px solid #c98a8a;border-radius:14px}
-@media (prefers-color-scheme: dark){ .errorBox{background:#3d2222;color:#f0d5d5} }
-.spinIcon{display:inline-block;animation:spin 1.6s linear infinite;font-size:40px;font-style:normal}
-/* Gráficos e horas */
-.chartWrap{background:#f2f7fb;border:1px solid var(--line);border-radius:14px;padding:12px 8px 4px;color:var(--muted)}
-@media (prefers-color-scheme: dark){ .chartWrap{background:#16283a;color:#b8c9d8} }
+.drop{position:absolute;font-size:22px;pointer-events:none;animation:fall 1.1s ease-in forwards}
+@keyframes fall{to{transform:translateY(96px);opacity:0}}
+.star{position:absolute;font-size:24px;pointer-events:none;animation:pop 1.1s ease-out forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:1}100%{transform:translateY(-56px) scale(1.5) rotate(40deg);opacity:0}}
+#skyMsg{min-height:1.6em;font-weight:800;font-size:1.05rem;text-shadow:0 1px 6px rgba(0,60,120,.5)}
+.hint{font-size:.9rem;opacity:.92;font-weight:600}
+h2{font-size:1.55rem;margin:30px 0 12px}
+section{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:18px 0}
+section h2{margin-top:0}
+.lead{color:var(--muted);margin-top:-4px}
+.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.cityBtn{border:0;border-radius:18px;padding:16px 8px;color:#fff;font-weight:800;font-size:1.12rem;min-height:64px;box-shadow:var(--shadow);transition:transform .15s}
+.cityBtn small{display:block;font-weight:700;font-size:.85rem;opacity:.95}
+.cityBtn:active{transform:scale(.96)}
+.cityBtn[aria-pressed="true"]{outline:4px solid var(--sun);outline-offset:2px;transform:scale(1.04)}
+.nowCard{border-radius:var(--radius);padding:22px;color:#fff;background:linear-gradient(140deg,#0b63c9,#1293ec 55%,#38b6f6);box-shadow:var(--shadow)}
+.nowTop{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.nowCity{font-size:1.7rem;font-weight:900;margin:0}
+.nowDesc{font-size:1.15rem;font-weight:700;margin:2px 0 0;opacity:.96}
+.bigIcon{font-size:96px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,50,100,.35));border:0;background:none;padding:4px}
+.bigIcon span{display:inline-block;animation:bob 4.5s ease-in-out infinite}
+.bigTemp{font-size:clamp(4rem,17vw,6.2rem);font-weight:900;line-height:1;text-shadow:0 4px 0 rgba(0,60,120,.3)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-top:18px}
+.stat{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:12px;text-align:center}
+.stat .e{font-size:30px;display:block}
+.stat b{font-size:1.3rem;display:block}
+.stat span{font-size:.88rem;font-weight:700;opacity:.95}
+.advice{margin-top:16px;background:#fff8db;color:#6b4e00;border:3px dashed #ffb300;border-radius:16px;padding:14px 16px;font-size:1.08rem;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.bigBtn{border:0;border-radius:999px;padding:15px 24px;font-size:1.1rem;font-weight:900;min-height:56px;box-shadow:var(--shadow);transition:transform .15s}
+.bigBtn:active{transform:scale(.96)}
+.btnSun{background:var(--sun);color:#5c4300}
+.btnWhite{background:#fff;color:#0b63c9}
+.updated{margin:12px 2px 0;font-weight:700;opacity:.95}
+.loading,.errorBox{text-align:center;font-size:1.15rem;font-weight:700;padding:26px 10px}
+.errorBox{background:#fff1f2;color:#881337;border:3px dashed #fb7185;border-radius:16px}
+@media (prefers-color-scheme: dark){ .errorBox{background:#3b1220;color:#fecdd3} .advice{background:#3a2f08;color:#ffe9a8} }
+.spinIcon{display:inline-block;animation:spin 1.4s linear infinite;font-size:44px}
+.chartWrap{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 8px 4px}
 .hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px;margin-top:14px}
-.hour{border:1px solid var(--line);background:#f7fafc;border-radius:14px;text-align:center;padding:10px 4px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s}
-@media (prefers-color-scheme: dark){ .hour{background:#243b52} }
-.hour:active{transform:scale(.95)}
-.hour[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:1px;background:#fdf8ec;color:#5c4a1e}
-@media (prefers-color-scheme: dark){ .hour[aria-pressed="true"]{background:#3d3520;color:#f3e8cd} }
-.hour .e{font-size:28px;display:block}
-.hour b{font-size:1.12rem;font-family:var(--serif)}
-.hour span{display:block;font-family:var(--sans);font-size:.82rem;color:var(--muted);font-weight:600}
-.hour[aria-pressed="true"] span{color:inherit}
-.chartTitle{font-family:var(--serif);font-weight:700;font-size:1.12rem;margin:18px 2px 8px}
-.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.hl{border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:16px 12px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px;font-weight:700}
-.hl:active{transform:scale(.97)}
-.hl .e{font-size:32px;display:block;line-height:1.2}
-.hl b{font-size:1.3rem;display:block;font-family:var(--serif)}
-.hl span{font-family:var(--sans);font-size:.88rem;color:#fff;display:block}
-/* Dias e todas as cidades */
+.hour{background:var(--bg);border:2px solid var(--line);border-radius:16px;text-align:center;padding:10px 4px}
+.hour .e{font-size:30px;display:block}
+.hour b{font-size:1.15rem}
+.hour span{display:block;font-size:.85rem;color:var(--muted);font-weight:700}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
-.day{border:1px solid rgba(255,255,255,.35);border-radius:18px;text-align:center;padding:16px 8px;color:#fff;box-shadow:var(--shadow);font:inherit;cursor:pointer;transition:transform .15s;width:100%}
-.day:active{transform:scale(.97)}
-.day[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:2px}
-.day .e{font-size:42px;display:block;line-height:1.15}
-.day b{font-family:var(--serif);font-size:1.05rem;text-transform:capitalize}
-.day .temps{font-family:var(--serif);font-size:1.25rem;font-weight:800;color:#f3e8cd}
-.day span{display:block;font-family:var(--sans);font-size:.85rem;font-weight:600;color:#e8eff5}
-.allGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.allGrid .errorBox,.allGrid .loading{grid-column:1/-1}
-.mini{border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:16px 10px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px;font:inherit;cursor:pointer}
-.mini:active{transform:scale(.97)}
-.mini .e{font-size:40px;display:block;line-height:1.2}
-.mini b{font-family:var(--serif);font-size:1.12rem}
-.mini .t{font-family:var(--serif);font-size:1.65rem;font-weight:800;display:block;color:#f3e8cd}
-.mini span{font-family:var(--sans);font-size:.85rem;font-weight:600;color:#e8eff5;display:block}
-/* Detalhes */
-.detailPanel{margin-top:16px;background:#f2f7fb;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:18px}
-@media (prefers-color-scheme: dark){ .detailPanel{background:#16283a} }
-.detailPanel h3{margin:0 0 4px;font-size:1.4rem}
-.detailPanel .sub{margin:0 0 12px;font-style:italic;color:var(--muted)}
+.day{border-radius:18px;text-align:center;padding:16px 8px;color:#fff;box-shadow:var(--shadow)}
+.day .e{font-size:46px;display:block;line-height:1.15}
+.day b{font-size:1.05rem;text-transform:capitalize}
+.day .temps{font-size:1.25rem;font-weight:900}
+.day span{display:block;font-size:.88rem;font-weight:700;opacity:.96}
+.allGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mini{border:0;border-radius:18px;padding:16px 10px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px}
+.mini:active{transform:scale(.96)}
+.mini .e{font-size:44px;display:block;line-height:1.2}
+.mini b{font-size:1.15rem}
+.mini .t{font-size:1.7rem;font-weight:900;display:block}
+.mini span{font-size:.88rem;font-weight:700;opacity:.96;display:block}
+.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.hl{border:0;border-radius:18px;padding:16px 12px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px;font-weight:800}
+.hl:active{transform:scale(.96)}
+.hl .e{font-size:36px;display:block;line-height:1.2}
+.hl b{font-size:1.35rem;display:block}
+.hl span{font-size:.92rem;opacity:.97;display:block}
+.chartTitle{font-weight:900;font-size:1.08rem;margin:16px 2px 8px}
+.detailPanel{margin-top:16px;background:linear-gradient(140deg,#fff8db,#ffefb0);color:#5c4300;border:3px dashed #ffb300;border-radius:18px;padding:18px}
+@media (prefers-color-scheme: dark){ .detailPanel{background:#3a2f08;color:#ffe9a8} }
+.detailPanel h3{margin:0 0 4px;font-size:1.35rem}
+.detailPanel .sub{margin:0 0 12px;font-weight:700;opacity:.9}
 .detailGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
-.dstat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;color:var(--ink)}
-.dstat .e{font-size:24px;display:block}
-.dstat b{font-size:1.15rem;display:block;font-family:var(--serif)}
-.dstat span{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--muted)}
+.dstat{background:rgba(255,255,255,.55);border-radius:14px;padding:10px;text-align:center}
+@media (prefers-color-scheme: dark){ .dstat{background:rgba(255,255,255,.12)} }
+.dstat .e{font-size:26px;display:block}
+.dstat b{font-size:1.18rem;display:block}
+.dstat span{font-size:.85rem;font-weight:700;opacity:.92}
+.hour{font:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.hour:active{transform:scale(.95)}
+.hour[aria-pressed="true"]{outline:4px solid var(--orange);outline-offset:1px;background:#fff3d6}
+@media (prefers-color-scheme: dark){ .hour[aria-pressed="true"]{background:#3a2f08} }
+.day{border:0;font:inherit;cursor:pointer;transition:transform .15s;width:100%}
+.day:active{transform:scale(.96)}
+.day[aria-pressed="true"]{outline:4px solid var(--sun);outline-offset:2px}
 .windArrow{display:inline-block;font-weight:900}
-/* Quiz e curiosidades */
-.score{display:inline-block;background:var(--navy);border:2px solid var(--gold-soft);color:#fff;font-family:var(--sans);font-weight:700;border-radius:999px;padding:6px 16px;font-size:.95rem;letter-spacing:.05em;box-shadow:var(--shadow)}
-.quizQ{font-family:var(--serif);font-size:1.3rem;font-weight:700;margin:14px 0}
+.score{display:inline-block;background:var(--sun);color:#5c4300;font-weight:900;border-radius:999px;padding:6px 16px;font-size:1.05rem}
+.quizQ{font-size:1.3rem;font-weight:800;margin:14px 0}
 .opts{display:grid;gap:12px}
-.opt{border:2px solid var(--line);background:#f7fafc;color:var(--ink);border-radius:14px;padding:15px 16px;font-size:1.05rem;font-weight:600;text-align:left;min-height:56px}
-.opt:hover{box-shadow:0 6px 14px rgba(27,58,92,.14)}
-.opt.right{background:#e3efe0;border-color:#7fa87a;color:#2f4d2a}
-.opt.wrong{background:#f6e3e3;border-color:#c98a8a;color:#6e2b2b}
-@media (prefers-color-scheme: dark){ .opt{background:#243b52} .opt.right{background:#2c4429;color:#d3e8cf} .opt.wrong{background:#4a2b2b;color:#f0d5d5} }
-.feedback{min-height:1.6em;font-weight:700;font-style:italic;font-size:1.05rem;margin:12px 0}
-.fact{font-size:1.18rem;font-style:italic;background:#f2f7fb;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:18px;color:var(--ink)}
-@media (prefers-color-scheme: dark){ .fact{background:#16283a} }
-.confetti{position:fixed;top:-30px;font-size:24px;color:var(--gold);pointer-events:none;z-index:50;animation:confFall 2.6s ease-in forwards}
-@keyframes confFall{to{transform:translateY(105vh) rotate(420deg);opacity:.15}}
+.opt{border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:15px 16px;font-size:1.08rem;font-weight:700;text-align:left;min-height:56px}
+.opt.right{background:#dcfce7;border-color:var(--good);color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:var(--bad);color:#7f1d1d}
+@media (prefers-color-scheme: dark){ .opt.right{background:#12351f;color:#bbf7d0} .opt.wrong{background:#3d1414;color:#fecaca} }
+.feedback{min-height:1.6em;font-weight:800;font-size:1.08rem;margin:12px 0}
+.fact{font-size:1.18rem;font-weight:700;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px}
+.confetti{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:50;animation:confFall 2.6s ease-in forwards}
+@keyframes confFall{to{transform:translateY(105vh) rotate(560deg);opacity:.15}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .steps ol{margin:8px 0 0;padding-left:26px;font-size:1.05rem}
 .steps li{margin:8px 0}
-.steps h3{color:var(--navy)}
-@media (prefers-color-scheme: dark){ .steps h3{color:#eef4f9} }
-footer{text-align:center;padding:26px 10px 6px;font-family:var(--serif);font-size:1.1rem;font-weight:700;border-top:4px double var(--gold-soft);margin-top:26px}
-footer .src{font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--muted);margin-top:4px}
+footer{text-align:center;padding:26px 10px 6px;font-size:1.08rem;font-weight:800}
+footer .src{font-weight:600;font-size:.92rem;color:var(--muted)}
 footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
-@media (max-width:560px){ section{padding:20px 16px} .cities{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))} }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -193,32 +156,28 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 <body>
 <main>
   <header class="hero">
-    <p class="dateline" id="dateline">Portugal · Continente, Madeira e Açores</p>
-    <h1>Meteorologia</h1>
-    <div class="ornament" aria-hidden="true">— ✦ ☀ ✦ —</div>
-    <p class="subtitle">O boletim do tempo de Portugal, cidade a cidade, com calma e clareza.</p>
     <div class="scene" id="scene">
       <button class="sun" id="sunBtn" type="button" aria-label="Tocar no sol">
         <span class="rays" id="rays" aria-hidden="true"></span>
-        <span class="face" aria-hidden="true">☀</span>
+        <span class="face" aria-hidden="true">😊</span>
       </button>
       <button class="cloud c1" id="cloudBtn" type="button" aria-label="Tocar na nuvem"><span aria-hidden="true">☁️</span></button>
       <span class="cloud c2" aria-hidden="true">☁️</span>
     </div>
+    <h1>🌦️ Meteorologia</h1>
+    <p>O tempo de Portugal, explicado de forma simples e divertida!</p>
     <p id="skyMsg" aria-live="polite"></p>
-    <p class="hint">Toca no sol ou na nuvem — há uma pequena surpresa.</p>
+    <p class="hint">👉 Toca no sol e na nuvem, há surpresas!</p>
   </header>
 
   <section aria-labelledby="h-cidades">
-    <h2 id="h-cidades">📍 Escolhe a cidade</h2>
-    <p class="lead">São <b>23 cidades</b> de todo o país, agrupadas por região. Toca numa — por exemplo <b>Lisboa</b> — e vê todos os detalhes: vento, chuva e hora a hora.</p>
-    <input class="citySearch" id="citySearch" type="search" placeholder="Procurar uma cidade… ex.: Évora, Bragança, Horta" aria-label="Procurar uma cidade" />
-    <div id="cityBtns"></div>
-    <p class="cityNone" id="cityNone" hidden>Não encontrei essa cidade. Tenta outro nome, por favor.</p>
+    <h2 id="h-cidades">🏙️ Escolhe a tua cidade</h2>
+    <p class="lead">Toca numa cidade — por exemplo <b>Lisboa</b> — e vê todos os detalhes: vento, chuva, hora a hora e muito mais! 👇</p>
+    <div class="cities" id="cityBtns"></div>
   </section>
 
   <div>
-    <h2 id="h-agora">🌤️ O tempo agora</h2>
+    <h2 id="h-agora">🌡️ O tempo agora</h2>
     <div id="nowBox"><div class="loading"><span class="spinIcon">🌤️</span><br>A ir buscar o tempo… um instantinho!</div></div>
   </div>
 
@@ -226,70 +185,70 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
     <h2 id="h-horas">🕐 Hoje, hora a hora</h2>
     <p class="lead" id="hoursLead">A temperatura e o vento ao longo do dia.</p>
     <div class="highlights" id="highlightsBox"></div>
-    <p class="chartTitle">Temperatura de hoje</p>
+    <p class="chartTitle">🌡️ Temperatura de hoje</p>
     <div class="chartWrap" id="chartBox"></div>
-    <p class="chartTitle">Vento de hoje (km/h)</p>
+    <p class="chartTitle">💨 Vento de hoje (km/h)</p>
     <div class="chartWrap" id="windChartBox"></div>
-    <p class="chartTitle">Toca numa hora para veres os detalhes dessa hora:</p>
+    <p class="chartTitle">👉 Toca numa hora para veres os detalhes dessa hora:</p>
     <div class="hours" id="hoursBox"></div>
     <div id="hourDetail" aria-live="polite"></div>
   </section>
 
   <section aria-labelledby="h-dias">
     <h2 id="h-dias">📅 Próximos 5 dias</h2>
-    <p class="lead">Toca num dia para veres os detalhes desse dia.</p>
+    <p class="lead">Toca num dia para veres os detalhes desse dia. 👇</p>
     <div class="days" id="daysBox"></div>
     <div id="dayDetail" aria-live="polite"></div>
   </section>
 
   <section aria-labelledby="h-todas">
-    <h2 id="h-todas">🇵🇹 Todas as cidades, agora</h2>
-    <p class="lead">As 23 cidades de uma só vez. Toca numa para abrires todos os detalhes dela: vento, chuva e hora a hora.</p>
+    <h2 id="h-todas">🗺️ Todas as cidades agora</h2>
+    <p class="lead">Toca numa cidade para abrires todos os detalhes dela: vento, chuva e hora a hora. 👇</p>
     <div class="allGrid" id="allBox"><div class="loading">A carregar as cidades… 🌍</div></div>
   </section>
 
   <section aria-labelledby="h-quiz">
     <h2 id="h-quiz">🎮 Quiz do tempo</h2>
-    <p class="lead">Responde às perguntas e junta pontos. Boa sorte!</p>
-    <span class="score" id="scoreBox">Pontos: 0</span>
+    <p class="lead">Responde às perguntas e junta pontos. Boa sorte! 🍀</p>
+    <span class="score" id="scoreBox">⭐ Pontos: 0</span>
     <div id="quizBox"></div>
   </section>
 
   <section aria-labelledby="h-fact">
-    <h2 id="h-fact">💡 Sabias que…?</h2>
+    <h2 id="h-fact">🤔 Sabias que…?</h2>
     <p class="fact" id="factBox"></p>
     <div class="actions">
-      <button class="bigBtn btnSun" id="factBtn" type="button">Outra curiosidade</button>
+      <button class="bigBtn btnSun" id="factBtn" type="button">🎲 Outra curiosidade!</button>
     </div>
   </section>
 
   <section aria-labelledby="h-home">
     <h2 id="h-home">📱 Pôr no ecrã principal</h2>
-    <p class="lead">Assim o site fica como uma aplicação, com o seu ícone de sol e nuvem. Segue os passos devagar:</p>
+    <p class="lead">Assim o site fica como uma aplicação, com o seu ícone de sol e nuvem.</p>
     <div class="steps">
       <div>
-        <h3>iPhone (Safari)</h3>
+        <h3>🍎 iPhone (Safari)</h3>
         <ol>
           <li>Abre este site no <b>Safari</b>.</li>
           <li>Toca no botão <b>Partilhar</b> (o quadrado com a seta ⬆️).</li>
           <li>Escolhe <b>«Adicionar ao ecrã principal»</b>.</li>
-          <li>Toca em <b>«Adicionar»</b>. Pronto!</li>
+          <li>Toca em <b>«Adicionar»</b>. Pronto! 🎉</li>
         </ol>
       </div>
       <div>
-        <h3>Android (Chrome)</h3>
+        <h3>🤖 Android (Chrome)</h3>
         <ol>
           <li>Abre este site no <b>Chrome</b>.</li>
           <li>Toca nos <b>três pontinhos ⋮</b> em cima.</li>
           <li>Escolhe <b>«Adicionar ao ecrã principal»</b>.</li>
-          <li>Toca em <b>«Adicionar»</b>. Pronto!</li>
+          <li>Toca em <b>«Adicionar»</b>. Pronto! 🎉</li>
         </ol>
       </div>
     </div>
   </section>
 
   <footer>
-    Feito por Tomás Barbosa
+    Feito por Tomás Barbosa ❤️
     <div class="src">Dados do tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
   </footer>
 </main>
@@ -297,32 +256,15 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 <script>
 "use strict";
 var CITIES = [
-  {name:"Lisboa",          lat:38.7223, lon:-9.1393,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Porto",           lat:41.1579, lon:-8.6291,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Coimbra",         lat:40.2033, lon:-8.4103,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Braga",           lat:41.5454, lon:-8.4265,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Faro",            lat:37.0194, lon:-7.9304,  tz:"Europe/Lisbon",    region:"Algarve",                color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Funchal",         lat:32.6669, lon:-16.9241, tz:"Atlantic/Madeira", region:"Madeira",                color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Ponta Delgada",   lat:37.7412, lon:-25.6756, tz:"Atlantic/Azores",  region:"Açores",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Viana do Castelo",lat:41.6918, lon:-8.8345,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Vila Real",       lat:41.3006, lon:-7.7441,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Bragança",        lat:41.8061, lon:-6.7567,  tz:"Europe/Lisbon",    region:"Norte",                  color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Aveiro",          lat:40.6405, lon:-8.6538,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Viseu",           lat:40.6566, lon:-7.9125,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Guarda",          lat:40.5373, lon:-7.2679,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Castelo Branco",  lat:39.8222, lon:-7.4909,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Leiria",          lat:39.7436, lon:-8.8071,  tz:"Europe/Lisbon",    region:"Centro",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Santarém",        lat:39.2362, lon:-8.6860,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Setúbal",         lat:38.5244, lon:-8.8882,  tz:"Europe/Lisbon",    region:"Lisboa e Vale do Tejo", color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Évora",           lat:38.5714, lon:-7.9135,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Beja",            lat:38.0156, lon:-7.8652,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Portalegre",      lat:39.2967, lon:-7.4317,  tz:"Europe/Lisbon",    region:"Alentejo",               color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Porto Santo",     lat:33.0600, lon:-16.3350, tz:"Atlantic/Madeira", region:"Madeira",                color:"linear-gradient(150deg,#1b3a5c,#24567a)"},
-  {name:"Angra do Heroísmo",lat:38.6548, lon:-27.2150, tz:"Atlantic/Azores", region:"Açores",                 color:"linear-gradient(150deg,#24567a,#3a7ca5)"},
-  {name:"Horta",           lat:38.5345, lon:-28.6297, tz:"Atlantic/Azores",  region:"Açores",                 color:"linear-gradient(150deg,#1b3a5c,#24567a)"}
+  {name:"Lisboa",       lat:38.7223, lon:-9.1393,  tz:"Europe/Lisbon",    color:"#0e74e9", emoji:"🏛️"},
+  {name:"Porto",        lat:41.1579, lon:-8.6291,  tz:"Europe/Lisbon",    color:"#7c3aed", emoji:"🌉"},
+  {name:"Coimbra",      lat:40.2033, lon:-8.4103,  tz:"Europe/Lisbon",    color:"#db2777", emoji:"🎓"},
+  {name:"Braga",        lat:41.5454, lon:-8.4265,  tz:"Europe/Lisbon",    color:"#ea580c", emoji:"⛪"},
+  {name:"Faro",         lat:37.0194, lon:-7.9304,  tz:"Europe/Lisbon",    color:"#b45309", emoji:"🏖️"},
+  {name:"Funchal",      lat:32.6669, lon:-16.9241, tz:"Atlantic/Madeira", color:"#059669", emoji:"🌺"},
+  {name:"Ponta Delgada",lat:37.7412, lon:-25.6756, tz:"Atlantic/Azores",  color:"#0891b2", emoji:"🌋"}
 ];
-var REGIONS = ["Norte","Centro","Lisboa e Vale do Tejo","Alentejo","Algarve","Madeira","Açores"];
-var DAY_COLORS = ["linear-gradient(160deg,#1b3a5c,#24567a)","linear-gradient(160deg,#24567a,#3a7ca5)"];
+var DAY_COLORS = ["#0e74e9","#7c3aed","#db2777","#ea580c","#059669"];
 var current = 0, lastData = null, lastCity = null;
 
 function $(id){ return document.getElementById(id); }
@@ -387,7 +329,6 @@ function advice(cur, rainToday){
       s.className = "star"; s.textContent = emojis[i % emojis.length];
       s.style.left = (8 + Math.random()*80) + "%";
       s.style.top = (10 + Math.random()*60) + "px";
-      s.style.color = ["#d9c08a","#f3e8cd","#a87f2d","#c8d8e4"][i % 4];
       scene.appendChild(s);
       (function(el){ setTimeout(function(){ el.remove(); }, 1200); })(s);
     }
@@ -395,7 +336,7 @@ function advice(cur, rainToday){
   $("sunBtn").addEventListener("click", function(){
     var b = this; b.classList.remove("party"); void b.offsetWidth; b.classList.add("party");
     $("skyMsg").textContent = sunMsgs[si++ % sunMsgs.length];
-    burst(["✦","✧","☀","✦"]);
+    burst(["⭐","✨","🌟","💛"]);
   });
   $("cloudBtn").addEventListener("click", function(){
     var b = this; b.classList.remove("rainy"); void b.offsetWidth; b.classList.add("rainy");
@@ -414,12 +355,11 @@ function advice(cur, rainToday){
 })();
 
 function confetti(){
-  var em = ["✦","✧","❦","☀","✦","✧"];
+  var em = ["🎉","🎊","⭐","🌈","☀️","💛","🎈"];
   for (var i=0;i<36;i++){
     var c = document.createElement("span");
     c.className = "confetti"; c.textContent = em[i % em.length];
     c.style.left = (Math.random()*96) + "vw";
-    c.style.color = ["#a87f2d","#d9c08a","#24567a","#3a7ca5"][i % 4];
     c.style.animationDelay = (Math.random()*0.7) + "s";
     document.body.appendChild(c);
     (function(el){ setTimeout(function(){ el.remove(); }, 3600); })(c);
@@ -444,39 +384,15 @@ function errorHtml(){
     'Verifica a tua ligação à internet e toca no botão <b>«Tentar outra vez»</b>. Vai correr bem! 💪</div>';
 }
 
-function normText(t){
-  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-}
-function applyCityFilter(){
-  var q = normText($("citySearch").value.trim());
-  var groups = $("cityBtns").querySelectorAll(".regionGroup"), anyVisible = false;
-  for (var g=0; g<groups.length; g++){
-    var btns = groups[g].querySelectorAll(".cityBtn"), visible = 0;
-    for (var i=0;i<btns.length;i++){
-      var show = !q || normText(btns[i].getAttribute("data-name")).indexOf(q) >= 0;
-      btns[i].style.display = show ? "" : "none";
-      if (show) visible++;
-    }
-    groups[g].style.display = visible ? "" : "none";
-    if (visible) anyVisible = true;
-  }
-  $("cityNone").hidden = anyVisible;
-}
 function renderCityBtns(){
-  $("cityBtns").innerHTML = REGIONS.map(function(region){
-    var btns = CITIES.map(function(c,i){ return {c:c, i:i}; })
-      .filter(function(x){ return x.c.region === region; })
-      .map(function(x){
-        return '<button type="button" class="cityBtn" data-i="'+x.i+'" data-name="'+x.c.name+'" aria-pressed="'+(x.i===current)+'">' +
-          x.c.name + "<small>" + region + "</small></button>";
-      }).join("");
-    return '<div class="regionGroup"><h3 class="regionName">' + region + '</h3><div class="cities">' + btns + '</div></div>';
+  $("cityBtns").innerHTML = CITIES.map(function(c,i){
+    return '<button type="button" class="cityBtn" data-i="'+i+'" aria-pressed="'+(i===current)+'" style="background:'+c.color+'">' +
+      c.emoji + " " + c.name + "<small>👉 ver detalhes</small></button>";
   }).join("");
   var btns = $("cityBtns").querySelectorAll(".cityBtn");
   for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
     selectCity(parseInt(this.getAttribute("data-i"),10));
   });
-  applyCityFilter();
 }
 
 function renderNow(c, d){
@@ -486,7 +402,7 @@ function renderNow(c, d){
   $("nowBox").innerHTML =
     '<div class="nowCard">' +
       '<div class="nowTop"><div>' +
-        '<p class="nowCity">' + c.name + '</p>' +
+        '<p class="nowCity">' + c.emoji + " " + c.name + '</p>' +
         '<p class="nowDesc">' + info.desc + '</p>' +
         '<div class="bigTemp">' + r0(cur.temperature_2m) + '°C</div>' +
       '</div>' +
@@ -515,7 +431,7 @@ function renderNow(c, d){
   $("speakBtn").addEventListener("click", speakWeather);
   $("hoursBtn").addEventListener("click", function(){ $("h-horas").scrollIntoView({behavior:"smooth"}); });
   $("bigIcon").addEventListener("click", function(){
-    var msgs = ["😄 Olá! Eu mostro o tempo de " + c.name + "!","🌤️ Toca nos botões das cidades para viajares por Portugal!","⭐ Estás a fazer um ótimo trabalho a ver o tempo!"];
+    var msgs = ["😄 Olá! Eu mostro o tempo de " + c.name + "!","🌈 Toca nos botões das cidades para viajares por Portugal!","⭐ Estás a fazer um ótimo trabalho a ver o tempo!"];
     $("skyMsg").textContent = msgs[Math.floor(Math.random()*msgs.length)];
     confetti();
     window.scrollTo({top:0, behavior:"smooth"});
@@ -538,15 +454,15 @@ function lineChart(vals, times, dayIdx, curHour, color, fill, unit, label){
     if (h % 3 === 0){
       labels += '<text x="'+X(k).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" opacity=".65">'+h+'h</text>';
       labels += '<text x="'+X(k).toFixed(1)+'" y="'+(Y(v)-12).toFixed(1)+'" text-anchor="middle" font-size="16" font-weight="800" fill="'+color+'">'+r0(v)+unit+'</text>';
-      dots += '<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="5" fill="#f59e0b" stroke="#fff" stroke-width="2"/>';
+      dots += '<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="5" fill="#ff8a00" stroke="#fff" stroke-width="2"/>';
     }
-    if (h === curHour) dots += '<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="9" fill="none" stroke="#a87f2d" stroke-width="3.5"/>';
+    if (h === curHour) dots += '<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="9" fill="none" stroke="#db2777" stroke-width="3.5"/>';
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+label+': entre '+r0(rawMin)+' e '+r0(rawMax)+' '+unit+'">' +
     '<path d="'+area+'" fill="'+fill+'"/>' +
     '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>' +
     dots + labels + '</svg>' +
-    '<p style="text-align:center;margin:2px 0 8px;font-weight:700;color:var(--muted)">Entre ' + r0(rawMin) + unit + ' e ' + r0(rawMax) + unit + ' · o círculo assinalado é a hora atual</p>';
+    '<p style="text-align:center;margin:2px 0 8px;font-weight:700;color:var(--muted)">Entre ' + r0(rawMin) + unit + ' e ' + r0(rawMax) + unit + ' · o círculo rosa é agora</p>';
 }
 
 var selectedHour = null;
@@ -585,16 +501,16 @@ function renderHours(c, d){
   function hourOf(i){ return parseInt(times[i].slice(11,13),10) + "h"; }
   var rainProb = h.precipitation_probability[rainI];
   $("highlightsBox").innerHTML =
-    '<button type="button" class="hl" data-i="'+hotI+'" style="background:linear-gradient(140deg,#9c5a2e,#b57a45)"><span class="e">🔥</span><span>Hora mais quente</span><b>'+hourOf(hotI)+' · '+r0(h.temperature_2m[hotI])+'°C</b><span>toca para ver</span></button>' +
-    '<button type="button" class="hl" data-i="'+windI+'" style="background:linear-gradient(140deg,#24567a,#3a7ca5)"><span class="e">💨</span><span>Hora com mais vento</span><b>'+hourOf(windI)+' · '+r0(h.wind_speed_10m[windI])+' km/h</b><span>toca para ver</span></button>' +
-    '<button type="button" class="hl" data-i="'+rainI+'" style="background:linear-gradient(140deg,#4a6b57,#62856f)"><span class="e">🌧️</span><span>Maior chance de chuva</span><b>'+hourOf(rainI)+(rainProb==null?"":" · "+r0(rainProb)+"%")+'</b><span>toca para ver</span></button>';
+    '<button type="button" class="hl" data-i="'+hotI+'" style="background:#ea580c"><span class="e">🔥</span><span>Hora mais quente</span><b>'+hourOf(hotI)+' · '+r0(h.temperature_2m[hotI])+'°C</b><span>toca para ver 👉</span></button>' +
+    '<button type="button" class="hl" data-i="'+windI+'" style="background:#0891b2"><span class="e">💨</span><span>Hora com mais vento</span><b>'+hourOf(windI)+' · '+r0(h.wind_speed_10m[windI])+' km/h</b><span>toca para ver 👉</span></button>' +
+    '<button type="button" class="hl" data-i="'+rainI+'" style="background:#2563eb"><span class="e">🌧️</span><span>Maior chance de chuva</span><b>'+hourOf(rainI)+(rainProb==null?"":" · "+r0(rainProb)+"%")+'</b><span>toca para ver 👉</span></button>';
   var hlBtns = $("highlightsBox").querySelectorAll(".hl");
   for (var k=0;k<hlBtns.length;k++) hlBtns[k].addEventListener("click", function(){
     renderHourDetail(c, d, parseInt(this.getAttribute("data-i"),10));
     $("hourDetail").scrollIntoView({behavior:"smooth", block:"center"});
   });
-  $("chartBox").innerHTML = lineChart(dayIdx.map(function(i){return h.temperature_2m[i];}), times, dayIdx, curHour, "#a87f2d", "rgba(168,127,45,.22)", "°", "Gráfico das temperaturas de hoje em " + c.name);
-  $("windChartBox").innerHTML = lineChart(dayIdx.map(function(i){return h.wind_speed_10m[i];}), times, dayIdx, curHour, "#3a7ca5", "rgba(58,124,165,.22)", " km/h", "Gráfico do vento de hoje em " + c.name);
+  $("chartBox").innerHTML = lineChart(dayIdx.map(function(i){return h.temperature_2m[i];}), times, dayIdx, curHour, "#0e74e9", "rgba(56,182,246,.28)", "°", "Gráfico das temperaturas de hoje em " + c.name);
+  $("windChartBox").innerHTML = lineChart(dayIdx.map(function(i){return h.wind_speed_10m[i];}), times, dayIdx, curHour, "#0891b2", "rgba(8,145,178,.25)", " km/h", "Gráfico do vento de hoje em " + c.name);
   var start = dayIdx[0] + curHour, html = "";
   for (var j=0;j<12 && start+j<times.length;j++){
     var i2 = start+j, h2 = parseInt(times[i2].slice(11,13),10);
@@ -651,7 +567,7 @@ function renderDays(c, d){
       '<div class="temps">' + r0(d.daily.temperature_2m_min[i]) + '° / ' + r0(d.daily.temperature_2m_max[i]) + '°C</div>' +
       '<span>💧 Chuva: ' + (rain==null?"—":r0(rain)+"%") + '</span>' +
       '<span>💨 Vento: ' + r0(d.daily.wind_speed_10m_max[i]) + ' km/h</span>' +
-      '<span>toca para detalhes</span></button>';
+      '<span>👉 toca para detalhes</span></button>';
   }
   $("daysBox").innerHTML = html;
   var btns = $("daysBox").querySelectorAll(".day");
@@ -690,8 +606,8 @@ function loadAll(){
       if (!cur) return "";
       var inf = codeInfo(cur.weather_code, cur.is_day);
       return '<button type="button" class="mini" data-i="'+i+'" style="background:'+c.color+'" aria-label="Ver o tempo de '+c.name+'">' +
-        '<b>' + c.name + '</b><span class="e">' + inf.icon + '</span>' +
-        '<span class="t">' + r0(cur.temperature_2m) + '°C</span><span>' + inf.desc + '</span><span>toca para detalhes</span></button>';
+        '<b>' + c.emoji + " " + c.name + '</b><span class="e">' + inf.icon + '</span>' +
+        '<span class="t">' + r0(cur.temperature_2m) + '°C</span><span>' + inf.desc + '</span><span>👉 toca para detalhes</span></button>';
     }).join("");
     var btns = $("allBox").querySelectorAll(".mini");
     for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
@@ -744,7 +660,7 @@ var QUIZ = [
 ];
 var quizI = 0, score = 0, answered = false;
 function renderQuiz(){
-  $("scoreBox").textContent = "Pontos: " + score + " de " + QUIZ.length;
+  $("scoreBox").textContent = "⭐ Pontos: " + score + " de " + QUIZ.length;
   if (quizI >= QUIZ.length){
     var msg = score === QUIZ.length ? "🏆 Perfeito! És um verdadeiro meteorologista!" :
               score >= 4 ? "🎉 Muito bem! Sabes muito do tempo!" :
@@ -781,7 +697,7 @@ function renderQuiz(){
       this.classList.add("wrong");
       $("quizFb").textContent = "😊 Quase! " + item.why;
     }
-    $("scoreBox").textContent = "Pontos: " + score + " de " + QUIZ.length;
+    $("scoreBox").textContent = "⭐ Pontos: " + score + " de " + QUIZ.length;
     $("quizNext").innerHTML = '<button type="button" class="bigBtn btnSun" id="quizNextBtn">' +
       (quizI === QUIZ.length-1 ? "🏁 Ver o resultado" : "➡️ Próxima pergunta") + '</button>';
     $("quizNextBtn").addEventListener("click", function(){ quizI++; renderQuiz(); });
@@ -804,8 +720,6 @@ var factI = Math.floor(Math.random()*FACTS.length);
 function showFact(){ $("factBox").textContent = FACTS[factI % FACTS.length]; }
 $("factBtn").addEventListener("click", function(){ factI++; showFact(); });
 
-$("dateline").textContent = new Date().toLocaleDateString("pt-PT",{weekday:"long", day:"numeric", month:"long", year:"numeric"}) + " · Portugal";
-$("citySearch").addEventListener("input", applyCityFilter);
 renderCityBtns();
 renderQuiz();
 showFact();
