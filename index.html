@@ -34,23 +34,23 @@ button{font:inherit;cursor:pointer}
 .hero p{margin:0 auto;max-width:560px;font-size:1.08rem;font-weight:600;text-shadow:0 1px 6px rgba(0,60,120,.45)}
 .scene{position:relative;height:150px;max-width:640px;margin:0 auto}
 .sun{position:absolute;left:6%;top:8px;width:104px;height:104px;border:0;background:none;padding:0}
-.sun .rays{position:absolute;inset:0;animation:spin 26s linear infinite}
-.sun .rays i{position:absolute;left:50%;top:50%;width:8px;height:26px;margin:-52px 0 0 -4px;border-radius:6px;background:var(--sun);transform-origin:4px 52px}
-.sun .face{animation:bob 4s ease-in-out infinite;position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe97a,#ffd11a 60%,#ffb300);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 34px rgba(255,209,26,.85)}
-.sun.party .face{animation:party .9s ease}
+.sun.rays{position:absolute;inset:0;animation:spin 26s linear infinite}
+.sun.rays i{position:absolute;left:50%;top:50%;width:8px;height:26px;margin:-52px 0 0 -4px;border-radius:6px;background:var(--sun);transform-origin:4px 52px}
+.sun.face{animation:bob 4s ease-in-out infinite;position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe97a,#ffd11a 60%,#ffb300);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 34px rgba(255,209,26,.85)}
+.sun.party.face{animation:party.9s ease}
 .cloud{position:absolute;border:0;background:none;padding:0;font-size:76px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,60,120,.3))}
 .cloud.c1{right:8%;top:6px}
 .cloud.c1 span{display:inline-block;animation:drift 7s ease-in-out infinite alternate}
 .cloud.c2{left:38%;top:64px;font-size:54px;animation:drift 9s ease-in-out infinite alternate-reverse}
-.cloud.rainy span{animation:shake .6s ease}
+.cloud.rainy span{animation:shake.6s ease}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
 @keyframes party{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.25) rotate(-14deg)}70%{transform:scale(1.15) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.drop{position:absolute;font-size:22px;pointer-events:none;animation:fall 1.1s ease-in forwards}
+.drop{position:absolute;width:9px;height:14px;border-radius:50% 50% 60% 60%/70% 70% 45% 45%;background:#dff3ff;pointer-events:none;animation:fall 1.1s ease-in forwards}
 @keyframes fall{to{transform:translateY(96px);opacity:0}}
-.star{position:absolute;font-size:24px;pointer-events:none;animation:pop 1.1s ease-out forwards}
+.star{position:absolute;width:12px;height:12px;border-radius:50%;pointer-events:none;animation:pop 1.1s ease-out forwards}
 @keyframes pop{0%{transform:scale(.4);opacity:1}100%{transform:translateY(-56px) scale(1.5) rotate(40deg);opacity:0}}
 #skyMsg{min-height:1.6em;font-weight:800;font-size:1.05rem;text-shadow:0 1px 6px rgba(0,60,120,.5)}
 .hint{font-size:.9rem;opacity:.92;font-weight:600}
@@ -59,7 +59,7 @@ section{background:var(--card);border:2px solid var(--line);border-radius:var(--
 section h2{margin-top:0}
 .lead{color:var(--muted);margin-top:-4px}
 .cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
-.cityBtn{border:0;border-radius:18px;padding:16px 8px;color:#fff;font-weight:800;font-size:1.12rem;min-height:64px;box-shadow:var(--shadow);transition:transform .15s}
+.cityBtn{border:0;border-radius:18px;padding:16px 8px;color:#fff;font-weight:800;font-size:1.12rem;min-height:64px;box-shadow:var(--shadow);transition:transform.15s}
 .cityBtn small{display:block;font-weight:700;font-size:.85rem;opacity:.95}
 .cityBtn:active{transform:scale(.96)}
 .cityBtn[aria-pressed="true"]{outline:4px solid var(--sun);outline-offset:2px;transform:scale(1.04)}
@@ -72,61 +72,61 @@ section h2{margin-top:0}
 .bigTemp{font-size:clamp(4rem,17vw,6.2rem);font-weight:900;line-height:1;text-shadow:0 4px 0 rgba(0,60,120,.3)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-top:18px}
 .stat{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:12px;text-align:center}
-.stat .e{font-size:30px;display:block}
+.stat.e{font-size:30px;display:block}
 .stat b{font-size:1.3rem;display:block}
 .stat span{font-size:.88rem;font-weight:700;opacity:.95}
 .advice{margin-top:16px;background:#fff8db;color:#6b4e00;border:3px dashed #ffb300;border-radius:16px;padding:14px 16px;font-size:1.08rem;font-weight:700}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.bigBtn{border:0;border-radius:999px;padding:15px 24px;font-size:1.1rem;font-weight:900;min-height:56px;box-shadow:var(--shadow);transition:transform .15s}
+.bigBtn{border:0;border-radius:999px;padding:15px 24px;font-size:1.1rem;font-weight:900;min-height:56px;box-shadow:var(--shadow);transition:transform.15s}
 .bigBtn:active{transform:scale(.96)}
 .btnSun{background:var(--sun);color:#5c4300}
 .btnWhite{background:#fff;color:#0b63c9}
 .updated{margin:12px 2px 0;font-weight:700;opacity:.95}
 .loading,.errorBox{text-align:center;font-size:1.15rem;font-weight:700;padding:26px 10px}
 .errorBox{background:#fff1f2;color:#881337;border:3px dashed #fb7185;border-radius:16px}
-@media (prefers-color-scheme: dark){ .errorBox{background:#3b1220;color:#fecdd3} .advice{background:#3a2f08;color:#ffe9a8} }
+@media (prefers-color-scheme: dark){.errorBox{background:#3b1220;color:#fecdd3}.advice{background:#3a2f08;color:#ffe9a8} }
 .spinIcon{display:inline-block;animation:spin 1.4s linear infinite;font-size:44px}
 .chartWrap{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 8px 4px}
 .hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px;margin-top:14px}
 .hour{background:var(--bg);border:2px solid var(--line);border-radius:16px;text-align:center;padding:10px 4px}
-.hour .e{font-size:30px;display:block}
+.hour.e{font-size:30px;display:block}
 .hour b{font-size:1.15rem}
 .hour span{display:block;font-size:.85rem;color:var(--muted);font-weight:700}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
 .day{border-radius:18px;text-align:center;padding:16px 8px;color:#fff;box-shadow:var(--shadow)}
-.day .e{font-size:46px;display:block;line-height:1.15}
+.day.e{font-size:46px;display:block;line-height:1.15}
 .day b{font-size:1.05rem;text-transform:capitalize}
-.day .temps{font-size:1.25rem;font-weight:900}
+.day.temps{font-size:1.25rem;font-weight:900}
 .day span{display:block;font-size:.88rem;font-weight:700;opacity:.96}
 .allGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.mini{border:0;border-radius:18px;padding:16px 10px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px}
+.mini{border:0;border-radius:18px;padding:16px 10px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform.15s;min-height:64px}
 .mini:active{transform:scale(.96)}
-.mini .e{font-size:44px;display:block;line-height:1.2}
+.mini.e{font-size:44px;display:block;line-height:1.2}
 .mini b{font-size:1.15rem}
-.mini .t{font-size:1.7rem;font-weight:900;display:block}
+.mini.t{font-size:1.7rem;font-weight:900;display:block}
 .mini span{font-size:.88rem;font-weight:700;opacity:.96;display:block}
 .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.hl{border:0;border-radius:18px;padding:16px 12px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform .15s;min-height:64px;font-weight:800}
+.hl{border:0;border-radius:18px;padding:16px 12px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:transform.15s;min-height:64px;font-weight:800}
 .hl:active{transform:scale(.96)}
-.hl .e{font-size:36px;display:block;line-height:1.2}
+.hl.e{font-size:36px;display:block;line-height:1.2}
 .hl b{font-size:1.35rem;display:block}
 .hl span{font-size:.92rem;opacity:.97;display:block}
 .chartTitle{font-weight:900;font-size:1.08rem;margin:16px 2px 8px}
 .detailPanel{margin-top:16px;background:linear-gradient(140deg,#fff8db,#ffefb0);color:#5c4300;border:3px dashed #ffb300;border-radius:18px;padding:18px}
-@media (prefers-color-scheme: dark){ .detailPanel{background:#3a2f08;color:#ffe9a8} }
+@media (prefers-color-scheme: dark){.detailPanel{background:#3a2f08;color:#ffe9a8} }
 .detailPanel h3{margin:0 0 4px;font-size:1.35rem}
-.detailPanel .sub{margin:0 0 12px;font-weight:700;opacity:.9}
+.detailPanel.sub{margin:0 0 12px;font-weight:700;opacity:.9}
 .detailGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
 .dstat{background:rgba(255,255,255,.55);border-radius:14px;padding:10px;text-align:center}
-@media (prefers-color-scheme: dark){ .dstat{background:rgba(255,255,255,.12)} }
-.dstat .e{font-size:26px;display:block}
+@media (prefers-color-scheme: dark){.dstat{background:rgba(255,255,255,.12)} }
+.dstat.e{font-size:26px;display:block}
 .dstat b{font-size:1.18rem;display:block}
 .dstat span{font-size:.85rem;font-weight:700;opacity:.92}
-.hour{font:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.hour{font:inherit;color:inherit;cursor:pointer;transition:transform.15s}
 .hour:active{transform:scale(.95)}
 .hour[aria-pressed="true"]{outline:4px solid var(--orange);outline-offset:1px;background:#fff3d6}
-@media (prefers-color-scheme: dark){ .hour[aria-pressed="true"]{background:#3a2f08} }
-.day{border:0;font:inherit;cursor:pointer;transition:transform .15s;width:100%}
+@media (prefers-color-scheme: dark){.hour[aria-pressed="true"]{background:#3a2f08} }
+.day{border:0;font:inherit;cursor:pointer;transition:transform.15s;width:100%}
 .day:active{transform:scale(.96)}
 .day[aria-pressed="true"]{outline:4px solid var(--sun);outline-offset:2px}
 .windArrow{display:inline-block;font-weight:900}
@@ -136,16 +136,16 @@ section h2{margin-top:0}
 .opt{border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:15px 16px;font-size:1.08rem;font-weight:700;text-align:left;min-height:56px}
 .opt.right{background:#dcfce7;border-color:var(--good);color:#14532d}
 .opt.wrong{background:#fee2e2;border-color:var(--bad);color:#7f1d1d}
-@media (prefers-color-scheme: dark){ .opt.right{background:#12351f;color:#bbf7d0} .opt.wrong{background:#3d1414;color:#fecaca} }
+@media (prefers-color-scheme: dark){.opt.right{background:#12351f;color:#bbf7d0}.opt.wrong{background:#3d1414;color:#fecaca} }
 .feedback{min-height:1.6em;font-weight:800;font-size:1.08rem;margin:12px 0}
 .fact{font-size:1.18rem;font-weight:700;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px}
-.confetti{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:50;animation:confFall 2.6s ease-in forwards}
+.confetti{position:fixed;top:-30px;width:11px;height:16px;border-radius:3px;pointer-events:none;z-index:50;animation:confFall 2.6s ease-in forwards}
 @keyframes confFall{to{transform:translateY(105vh) rotate(560deg);opacity:.15}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .steps ol{margin:8px 0 0;padding-left:26px;font-size:1.05rem}
 .steps li{margin:8px 0}
 footer{text-align:center;padding:26px 10px 6px;font-size:1.08rem;font-weight:800}
-footer .src{font-weight:600;font-size:.92rem;color:var(--muted)}
+footer.src{font-weight:600;font-size:.92rem;color:var(--muted)}
 footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -157,98 +157,95 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 <main>
   <header class="hero">
     <div class="scene" id="scene">
-      <button class="sun" id="sunBtn" type="button" aria-label="Tocar no sol">
-        <span class="rays" id="rays" aria-hidden="true"></span>
-        <span class="face" aria-hidden="true">😊</span>
-      </button>
+      <button class="sun" id="sunBtn" type="button" aria-label="Tocar no sol"><span class="rays" id="rays" aria-hidden="true"></span>
+        <span class="face" aria-hidden="true"></span></button>
       <button class="cloud c1" id="cloudBtn" type="button" aria-label="Tocar na nuvem"><span aria-hidden="true">☁️</span></button>
-      <span class="cloud c2" aria-hidden="true">☁️</span>
     </div>
-    <h1>🌦️ Meteorologia</h1>
+    <h1>Meteorologia</h1>
     <p>O tempo de Portugal, explicado de forma simples e divertida!</p>
     <p id="skyMsg" aria-live="polite"></p>
-    <p class="hint">👉 Toca no sol e na nuvem, há surpresas!</p>
+    <p class="hint">Toca no sol e na nuvem, há surpresas!</p>
   </header>
 
   <section aria-labelledby="h-cidades">
-    <h2 id="h-cidades">🏙️ Escolhe a tua cidade</h2>
-    <p class="lead">Toca numa cidade — por exemplo <b>Lisboa</b> — e vê todos os detalhes: vento, chuva, hora a hora e muito mais! 👇</p>
+    <h2 id="h-cidades">Escolhe a tua cidade</h2>
+    <p class="lead">Toca numa cidade — por exemplo <b>Lisboa</b> — e vê todos os detalhes: vento, chuva, hora a hora e muito mais!</p>
     <div class="cities" id="cityBtns"></div>
   </section>
 
   <div>
-    <h2 id="h-agora">🌡️ O tempo agora</h2>
-    <div id="nowBox"><div class="loading"><span class="spinIcon">🌤️</span><br>A ir buscar o tempo… um instantinho!</div></div>
+    <h2 id="h-agora">O tempo agora</h2>
+    <div id="nowBox"><div class="loading">A ir buscar o tempo… um instantinho!</div></div>
   </div>
 
   <section aria-labelledby="h-horas">
-    <h2 id="h-horas">🕐 Hoje, hora a hora</h2>
+    <h2 id="h-horas">Hoje, hora a hora</h2>
     <p class="lead" id="hoursLead">A temperatura e o vento ao longo do dia.</p>
     <div class="highlights" id="highlightsBox"></div>
-    <p class="chartTitle">🌡️ Temperatura de hoje</p>
+    <p class="chartTitle"> Temperatura de hoje</p>
     <div class="chartWrap" id="chartBox"></div>
-    <p class="chartTitle">💨 Vento de hoje (km/h)</p>
+    <p class="chartTitle"> Vento de hoje (km/h)</p>
     <div class="chartWrap" id="windChartBox"></div>
-    <p class="chartTitle">👉 Toca numa hora para veres os detalhes dessa hora:</p>
+    <p class="chartTitle"> Toca numa hora para veres os detalhes dessa hora:</p>
     <div class="hours" id="hoursBox"></div>
     <div id="hourDetail" aria-live="polite"></div>
   </section>
 
   <section aria-labelledby="h-dias">
-    <h2 id="h-dias">📅 Próximos 5 dias</h2>
-    <p class="lead">Toca num dia para veres os detalhes desse dia. 👇</p>
+    <h2 id="h-dias">Próximos 5 dias</h2>
+    <p class="lead">Toca num dia para veres os detalhes desse dia.</p>
     <div class="days" id="daysBox"></div>
     <div id="dayDetail" aria-live="polite"></div>
   </section>
 
   <section aria-labelledby="h-todas">
-    <h2 id="h-todas">🗺️ Todas as cidades agora</h2>
-    <p class="lead">Toca numa cidade para abrires todos os detalhes dela: vento, chuva e hora a hora. 👇</p>
-    <div class="allGrid" id="allBox"><div class="loading">A carregar as cidades… 🌍</div></div>
+    <h2 id="h-todas">Todas as cidades agora</h2>
+    <p class="lead">Toca numa cidade para abrires todos os detalhes dela: vento, chuva e hora a hora.</p>
+    <div class="allGrid" id="allBox"><div class="loading">A carregar as cidades… </div></div>
   </section>
 
   <section aria-labelledby="h-quiz">
-    <h2 id="h-quiz">🎮 Quiz do tempo</h2>
-    <p class="lead">Responde às perguntas e junta pontos. Boa sorte! 🍀</p>
-    <span class="score" id="scoreBox">⭐ Pontos: 0</span>
+    <h2 id="h-quiz">Quiz do tempo</h2>
+    <p class="lead">Responde às perguntas e junta pontos. Boa sorte!</p>
+    <span class="score" id="scoreBox">Pontos: 0</span>
     <div id="quizBox"></div>
   </section>
 
   <section aria-labelledby="h-fact">
-    <h2 id="h-fact">🤔 Sabias que…?</h2>
+    <h2 id="h-fact">Sabias que…?</h2>
     <p class="fact" id="factBox"></p>
     <div class="actions">
-      <button class="bigBtn btnSun" id="factBtn" type="button">🎲 Outra curiosidade!</button>
+      <button class="bigBtn btnSun" id="factBtn" type="button">Outra curiosidade!</button>
     </div>
   </section>
 
   <section aria-labelledby="h-home">
-    <h2 id="h-home">📱 Pôr no ecrã principal</h2>
+    <h2 id="h-home">Pôr no ecrã principal</h2>
     <p class="lead">Assim o site fica como uma aplicação, com o seu ícone de sol e nuvem.</p>
     <div class="steps">
       <div>
-        <h3>🍎 iPhone (Safari)</h3>
+        <h3>iPhone (Safari)</h3>
         <ol>
           <li>Abre este site no <b>Safari</b>.</li>
-          <li>Toca no botão <b>Partilhar</b> (o quadrado com a seta ⬆️).</li>
+          <li>Toca no botão <b>Partilhar</b> (o quadrado com a seta ↑).</li>
           <li>Escolhe <b>«Adicionar ao ecrã principal»</b>.</li>
-          <li>Toca em <b>«Adicionar»</b>. Pronto! 🎉</li>
+          <li>Toca em <b>«Adicionar»</b>. Pronto!</li>
         </ol>
       </div>
       <div>
-        <h3>🤖 Android (Chrome)</h3>
+        <h3>Android (Chrome)</h3>
         <ol>
           <li>Abre este site no <b>Chrome</b>.</li>
           <li>Toca nos <b>três pontinhos ⋮</b> em cima.</li>
           <li>Escolhe <b>«Adicionar ao ecrã principal»</b>.</li>
-          <li>Toca em <b>«Adicionar»</b>. Pronto! 🎉</li>
+          <li>Toca em <b>«Adicionar»</b>. Pronto!</li>
         </ol>
       </div>
     </div>
   </section>
 
   <footer>
-    Feito por Tomás Barbosa ❤️
+    Feito por Tomás Barbosa
     <div class="src">Dados do tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
   </footer>
 </main>
@@ -256,13 +253,13 @@ footer a{color:var(--sky);padding:8px 4px;display:inline-block;min-height:36px}
 <script>
 "use strict";
 var CITIES = [
-  {name:"Lisboa",       lat:38.7223, lon:-9.1393,  tz:"Europe/Lisbon",    color:"#0e74e9", emoji:"🏛️"},
-  {name:"Porto",        lat:41.1579, lon:-8.6291,  tz:"Europe/Lisbon",    color:"#7c3aed", emoji:"🌉"},
-  {name:"Coimbra",      lat:40.2033, lon:-8.4103,  tz:"Europe/Lisbon",    color:"#db2777", emoji:"🎓"},
-  {name:"Braga",        lat:41.5454, lon:-8.4265,  tz:"Europe/Lisbon",    color:"#ea580c", emoji:"⛪"},
-  {name:"Faro",         lat:37.0194, lon:-7.9304,  tz:"Europe/Lisbon",    color:"#b45309", emoji:"🏖️"},
-  {name:"Funchal",      lat:32.6669, lon:-16.9241, tz:"Atlantic/Madeira", color:"#059669", emoji:"🌺"},
-  {name:"Ponta Delgada",lat:37.7412, lon:-25.6756, tz:"Atlantic/Azores",  color:"#0891b2", emoji:"🌋"}
+  {name:"Lisboa",       lat:38.7223, lon:-9.1393,  tz:"Europe/Lisbon",    color:"#0e74e9", },
+  {name:"Porto",        lat:41.1579, lon:-8.6291,  tz:"Europe/Lisbon",    color:"#7c3aed", },
+  {name:"Coimbra",      lat:40.2033, lon:-8.4103,  tz:"Europe/Lisbon",    color:"#db2777", },
+  {name:"Braga",        lat:41.5454, lon:-8.4265,  tz:"Europe/Lisbon",    color:"#ea580c", },
+  {name:"Faro",         lat:37.0194, lon:-7.9304,  tz:"Europe/Lisbon",    color:"#b45309", },
+  {name:"Funchal",      lat:32.6669, lon:-16.9241, tz:"Atlantic/Madeira", color:"#059669", },
+  {name:"Ponta Delgada",lat:37.7412, lon:-25.6756, tz:"Atlantic/Azores",  color:"#0891b2", }
 ];
 var DAY_COLORS = ["#0e74e9","#7c3aed","#db2777","#ea580c","#059669"];
 var current = 0, lastData = null, lastCity = null;
@@ -278,7 +275,7 @@ function compass(deg){
 }
 function windArrow(deg){
   if (deg == null || isNaN(deg)) return "";
-  return '<span class="windArrow" style="transform:rotate(' + Math.round(deg + 180) + 'deg)" aria-hidden="true">⬆️</span>';
+  return '<span class="windArrow" style="transform:rotate(' + Math.round(deg + 180) + 'deg)" aria-hidden="true">↑</span>';
 }
 
 var CODES = {
@@ -294,7 +291,7 @@ var CODES = {
   95:["Trovoada","⛈️","⛈️"], 96:["Trovoada com granizo","⛈️","⛈️"], 99:["Trovoada com granizo","⛈️","⛈️"]
 };
 function codeInfo(code, isDay){
-  var c = CODES[code] || ["Tempo variado","🌦️","🌙"];
+  var c = CODES[code] || ["Tempo variado","",""];
   return {desc:c[0], icon:(isDay===0 ? c[2] : c[1])};
 }
 function isRainy(code){ return [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].indexOf(code) >= 0; }
@@ -302,31 +299,31 @@ function isSnowy(code){ return [71,73,75,77,85,86].indexOf(code) >= 0; }
 
 function advice(cur, rainToday){
   var t = cur.temperature_2m, code = cur.weather_code, wind = cur.wind_speed_10m;
-  if (code >= 95) return "⛈️ Há trovoada! Fica em casa, longe das janelas, e espera ela passar. A segurança primeiro!";
-  if (isSnowy(code)) return "❄️ Está a nevar! Casaco bem quente, luvas e cuidado a andar para não escorregares.";
-  if (isRainy(code)) return "☂️ Está a chover! Leva o guarda-chuva e salta as poças como um campeão… ou molhas os pés! 😄";
-  if (rainToday >= 60) return "🌂 Hoje é provável chover. Leva o guarda-chuva contigo, ele adora passear!";
-  if (t >= 30) return "🥵 Está muito calor! Bebe muita água, procura a sombra e usa chapéu. O sol hoje está forte!";
-  if (t >= 25) return "😎 Dia quentinho! Roupa leve, água na mochila e protetor solar. Aproveita!";
-  if (t <= 5) return "🥶 Está um frio de rachar! Casaco grosso, cachecol e uma bebida quentinha. Brrr!";
-  if (t <= 12) return "🧥 Está fresquinho. Leva um casaco quentinho e vais ficar confortável.";
-  if (wind >= 40) return "💨 O vento está forte! Segura bem o chapéu, senão ele vai voar para longe!";
-  if (code === 0 || code === 1) return "☀️ Céu bonito! Um ótimo dia para passear lá fora e sorrir para o sol.";
-  return "🌤️ Tempo simpático hoje. Veste-te de forma confortável e aproveita o dia!";
+  if (code >= 95) return "Há trovoada! Fica em casa, longe das janelas, e espera ela passar. A segurança primeiro!";
+  if (isSnowy(code)) return "Está a nevar! Casaco bem quente, luvas e cuidado a andar para não escorregares.";
+  if (isRainy(code)) return "Está a chover! Leva o guarda-chuva e salta as poças como um campeão… ou molhas os pés! ";
+  if (rainToday >= 60) return "Hoje é provável chover. Leva o guarda-chuva contigo, ele adora passear!";
+  if (t >= 30) return "Está muito calor! Bebe muita água, procura a sombra e usa chapéu. O sol hoje está forte!";
+  if (t >= 25) return "Dia quentinho! Roupa leve, água na mochila e protetor solar. Aproveita!";
+  if (t <= 5) return "Está um frio de rachar! Casaco grosso, cachecol e uma bebida quentinha. Brrr!";
+  if (t <= 12) return "Está fresquinho. Leva um casaco quentinho e vais ficar confortável.";
+  if (wind >= 40) return "O vento está forte! Segura bem o chapéu, senão ele vai voar para longe!";
+  if (code === 0 || code === 1) return "Céu bonito! Um ótimo dia para passear lá fora e sorrir para o sol.";
+  return "Tempo simpático hoje. Veste-te de forma confortável e aproveita o dia!";
 }
 
 (function(){
   var rays = $("rays"), html = "";
   for (var i=0;i<12;i++) html += '<i style="transform:rotate('+(i*30)+'deg)"></i>';
   rays.innerHTML = html;
-  var sunMsgs = ["☀️ Olá! Eu sou o Sol, o teu amigo quentinho!","🌞 Que bom ver-te! Hoje vou brilhar para ti!","😎 Estou a brilhar de alegria!","🔆 Sabias que a minha luz demora 8 minutos a chegar à Terra?"];
-  var cloudMsgs = ["☁️ Ups! Fiz chover um bocadinho. Desculpa! 😄","🌧️ As nuvens guardam a chuva para as plantas!","☁️ Sou fofinha como algodão-doce!"];
+  var sunMsgs = ["Olá! Eu sou o Sol, o teu amigo quentinho!","Que bom ver-te! Hoje vou brilhar para ti!","Estou a brilhar de alegria!","Sabias que a minha luz demora 8 minutos a chegar à Terra?"];
+  var cloudMsgs = ["Ups! Fiz chover um bocadinho. Desculpa!","As nuvens guardam a chuva para as plantas!","Sou fofinha como algodão-doce!"];
   var si=0, ci=0;
   function burst(emojis){
     var scene = $("scene");
     for (var i=0;i<10;i++){
       var s = document.createElement("span");
-      s.className = "star"; s.textContent = emojis[i % emojis.length];
+      s.className = "star"; s.style.background = emojis[i % emojis.length];
       s.style.left = (8 + Math.random()*80) + "%";
       s.style.top = (10 + Math.random()*60) + "px";
       scene.appendChild(s);
@@ -336,7 +333,7 @@ function advice(cur, rainToday){
   $("sunBtn").addEventListener("click", function(){
     var b = this; b.classList.remove("party"); void b.offsetWidth; b.classList.add("party");
     $("skyMsg").textContent = sunMsgs[si++ % sunMsgs.length];
-    burst(["⭐","✨","🌟","💛"]);
+    burst(["#ffd11a","#ffffff","#ff8a00","#ffe97a"]);
   });
   $("cloudBtn").addEventListener("click", function(){
     var b = this; b.classList.remove("rainy"); void b.offsetWidth; b.classList.add("rainy");
@@ -344,7 +341,7 @@ function advice(cur, rainToday){
     var scene = $("scene");
     for (var i=0;i<14;i++){
       var d = document.createElement("span");
-      d.className = "drop"; d.textContent = "💧";
+      d.className = "drop";
       d.style.left = (62 + Math.random()*30) + "%";
       d.style.top = "56px";
       d.style.animationDelay = (Math.random()*0.4) + "s";
@@ -355,10 +352,10 @@ function advice(cur, rainToday){
 })();
 
 function confetti(){
-  var em = ["🎉","🎊","⭐","🌈","☀️","💛","🎈"];
+  var em = ["#ffd11a","#ff8a00","#1293ec","#db2777","#059669","#7c3aed"];
   for (var i=0;i<36;i++){
     var c = document.createElement("span");
-    c.className = "confetti"; c.textContent = em[i % em.length];
+    c.className = "confetti"; c.style.background = em[i % em.length];
     c.style.left = (Math.random()*96) + "vw";
     c.style.animationDelay = (Math.random()*0.7) + "s";
     document.body.appendChild(c);
@@ -380,14 +377,14 @@ function allUrl(){
     "&current=temperature_2m,is_day,weather_code&timezone=auto";
 }
 function errorHtml(){
-  return '<div class="errorBox">😢 Oh não! Não consegui ir buscar o tempo.<br>' +
-    'Verifica a tua ligação à internet e toca no botão <b>«Tentar outra vez»</b>. Vai correr bem! 💪</div>';
+  return '<div class="errorBox">Oh não! Não consegui ir buscar o tempo.<br>' +
+    'Verifica a tua ligação à internet e toca no botão <b>«Tentar outra vez»</b>. Vai correr bem!</div>';
 }
 
 function renderCityBtns(){
   $("cityBtns").innerHTML = CITIES.map(function(c,i){
     return '<button type="button" class="cityBtn" data-i="'+i+'" aria-pressed="'+(i===current)+'" style="background:'+c.color+'">' +
-      c.emoji + " " + c.name + "<small>👉 ver detalhes</small></button>";
+      c.name + "<small>ver detalhes</small></button>";
   }).join("");
   var btns = $("cityBtns").querySelectorAll(".cityBtn");
   for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
@@ -402,36 +399,36 @@ function renderNow(c, d){
   $("nowBox").innerHTML =
     '<div class="nowCard">' +
       '<div class="nowTop"><div>' +
-        '<p class="nowCity">' + c.emoji + " " + c.name + '</p>' +
+        '<p class="nowCity">' + c.name + '</p>' +
         '<p class="nowDesc">' + info.desc + '</p>' +
         '<div class="bigTemp">' + r0(cur.temperature_2m) + '°C</div>' +
       '</div>' +
       '<button type="button" class="bigIcon" id="bigIcon" aria-label="Tocar no desenho do tempo"><span aria-hidden="true">' + info.icon + '</span></button></div>' +
       '<div class="stats">' +
-        '<div class="stat"><span class="e">🤗</span><b>' + r0(cur.apparent_temperature) + '°C</b><span>Sensação</span></div>' +
-        '<div class="stat"><span class="e">💨</span><b>' + r0(cur.wind_speed_10m) + ' km/h</b><span>Vento de ' + compass(cur.wind_direction_10m) + ' ' + windArrow(cur.wind_direction_10m) + '</span></div>' +
-        '<div class="stat"><span class="e">🌬️</span><b>' + (cur.wind_gusts_10m==null?"—":r0(cur.wind_gusts_10m)+" km/h") + '</b><span>Rajadas de vento</span></div>' +
-        '<div class="stat"><span class="e">💧</span><b>' + r0(cur.relative_humidity_2m) + '%</b><span>Humidade</span></div>' +
-        '<div class="stat"><span class="e">🌧️</span><b>' + (rainToday==null?"—":r0(rainToday)+"%") + '</b><span>Chance de chuva hoje</span></div>' +
-        '<div class="stat"><span class="e">☔</span><b>' + fmt1(cur.precipitation||0) + ' mm</b><span>Chuva agora</span></div>' +
-        '<div class="stat"><span class="e">☁️</span><b>' + (cur.cloud_cover==null?"—":r0(cur.cloud_cover)+"%") + '</b><span>Nuvens no céu</span></div>' +
-        '<div class="stat"><span class="e">🧭</span><b>' + (cur.pressure_msl==null?"—":r0(cur.pressure_msl)+" hPa") + '</b><span>Pressão do ar</span></div>' +
-        '<div class="stat"><span class="e">🌅</span><b>' + hhmm(d.daily.sunrise[0]) + '</b><span>Nascer do sol</span></div>' +
-        '<div class="stat"><span class="e">🌇</span><b>' + hhmm(d.daily.sunset[0]) + '</b><span>Pôr do sol</span></div>' +
+        '<div class="stat"><b>' + r0(cur.apparent_temperature) + '°C</b><span>Sensação</span></div>' +
+        '<div class="stat"><b>' + r0(cur.wind_speed_10m) + ' km/h</b><span>Vento de ' + compass(cur.wind_direction_10m) + ' ' + windArrow(cur.wind_direction_10m) + '</span></div>' +
+        '<div class="stat"><b>' + (cur.wind_gusts_10m==null?"—":r0(cur.wind_gusts_10m)+" km/h") + '</b><span>Rajadas de vento</span></div>' +
+        '<div class="stat"><b>' + r0(cur.relative_humidity_2m) + '%</b><span>Humidade</span></div>' +
+        '<div class="stat"><b>' + (rainToday==null?"—":r0(rainToday)+"%") + '</b><span>Chance de chuva hoje</span></div>' +
+        '<div class="stat"><b>' + fmt1(cur.precipitation||0) + ' mm</b><span>Chuva agora</span></div>' +
+        '<div class="stat"><b>' + (cur.cloud_cover==null?"—":r0(cur.cloud_cover)+"%") + '</b><span>Nuvens no céu</span></div>' +
+        '<div class="stat"><b>' + (cur.pressure_msl==null?"—":r0(cur.pressure_msl)+" hPa") + '</b><span>Pressão do ar</span></div>' +
+        '<div class="stat"><b>' + hhmm(d.daily.sunrise[0]) + '</b><span>Nascer do sol</span></div>' +
+        '<div class="stat"><b>' + hhmm(d.daily.sunset[0]) + '</b><span>Pôr do sol</span></div>' +
       '</div>' +
-      '<div class="advice">💡 <b>Conselho do dia:</b> ' + advice(cur, rainToday==null?0:rainToday) + '</div>' +
+      '<div class="advice"><b>Conselho do dia:</b> ' + advice(cur, rainToday==null?0:rainToday) + '</div>' +
       '<div class="actions">' +
-        '<button type="button" class="bigBtn btnSun" id="refreshBtn">🔄 Atualizar</button>' +
-        '<button type="button" class="bigBtn btnWhite" id="speakBtn">🔊 Ouvir o tempo</button>' +
-        '<button type="button" class="bigBtn btnWhite" id="hoursBtn">🕐 Ver hora a hora</button>' +
+        '<button type="button" class="bigBtn btnSun" id="refreshBtn">Atualizar</button>' +
+        '<button type="button" class="bigBtn btnWhite" id="speakBtn">Ouvir o tempo</button>' +
+        '<button type="button" class="bigBtn btnWhite" id="hoursBtn">Ver hora a hora</button>' +
       '</div>' +
-      '<p class="updated">🕐 Última atualização: ' + hora + '</p>' +
+      '<p class="updated">Última atualização: ' + hora + '</p>' +
     '</div>';
   $("refreshBtn").addEventListener("click", function(){ loadCity(true); loadAll(); });
   $("speakBtn").addEventListener("click", speakWeather);
   $("hoursBtn").addEventListener("click", function(){ $("h-horas").scrollIntoView({behavior:"smooth"}); });
   $("bigIcon").addEventListener("click", function(){
-    var msgs = ["😄 Olá! Eu mostro o tempo de " + c.name + "!","🌈 Toca nos botões das cidades para viajares por Portugal!","⭐ Estás a fazer um ótimo trabalho a ver o tempo!"];
+    var msgs = ["Olá! Eu mostro o tempo de " + c.name + "!","Toca nos botões das cidades para viajares por Portugal!","Estás a fazer um ótimo trabalho a ver o tempo!"];
     $("skyMsg").textContent = msgs[Math.floor(Math.random()*msgs.length)];
     confetti();
     window.scrollTo({top:0, behavior:"smooth"});
@@ -447,7 +444,7 @@ function lineChart(vals, times, dayIdx, curHour, color, fill, unit, label){
   function X(k){ return padL + (W-padL-padR) * k/(vals.length-1); }
   function Y(v){ return padT + (H-padT-padB) * (1 - (v-min)/(max-min)); }
   var pts = vals.map(function(v,k){ return X(k).toFixed(1)+","+Y(v).toFixed(1); }).join(" ");
-  var area = "M"+X(0).toFixed(1)+","+Y(vals[0]).toFixed(1)+" "+vals.map(function(v,k){return "L"+X(k).toFixed(1)+","+Y(v).toFixed(1);}).join(" ")+" L"+X(vals.length-1).toFixed(1)+","+(H-padB)+" L"+X(0).toFixed(1)+","+(H-padB)+" Z";
+  var area = "M"+X(0).toFixed(1)+","+Y(vals[0]).toFixed(1)+" "+vals.map(function(v,k){return "L"+X(k).toFixed(1)+","+Y(v).toFixed(1);}).join(" ")+"L"+X(vals.length-1).toFixed(1)+","+(H-padB)+"L"+X(0).toFixed(1)+","+(H-padB)+"Z";
   var labels = "", dots = "";
   vals.forEach(function(v,k){
     var h = parseInt(times[dayIdx[k]].slice(11,13),10);
@@ -474,17 +471,17 @@ function renderHourDetail(c, d, i){
   var inf = codeInfo(h.weather_code[i], h.is_day ? h.is_day[i] : (hour>=7 && hour<20 ? 1 : 0));
   var prob = h.precipitation_probability[i];
   $("hourDetail").innerHTML =
-    '<div class="detailPanel"><h3>' + inf.icon + ' ' + c.name + ' — ' + when + ' às ' + hour + 'h</h3>' +
+    '<div class="detailPanel"><h3>' + c.name + ' — ' + when + ' às ' + hour + 'h</h3>' +
     '<p class="sub">' + inf.desc + '. Estes são os detalhes dessa hora:</p>' +
     '<div class="detailGrid">' +
-      '<div class="dstat"><span class="e">🌡️</span><b>' + r0(h.temperature_2m[i]) + '°C</b><span>Temperatura</span></div>' +
-      '<div class="dstat"><span class="e">🤗</span><b>' + (h.apparent_temperature[i]==null?"—":r0(h.apparent_temperature[i])+"°C") + '</b><span>Sensação</span></div>' +
-      '<div class="dstat"><span class="e">💨</span><b>' + r0(h.wind_speed_10m[i]) + ' km/h</b><span>Vento de ' + compass(h.wind_direction_10m[i]) + ' ' + windArrow(h.wind_direction_10m[i]) + '</span></div>' +
-      '<div class="dstat"><span class="e">🌬️</span><b>' + (h.wind_gusts_10m[i]==null?"—":r0(h.wind_gusts_10m[i])+" km/h") + '</b><span>Rajadas</span></div>' +
-      '<div class="dstat"><span class="e">🌧️</span><b>' + (prob==null?"—":r0(prob)+"%") + '</b><span>Chance de chuva</span></div>' +
-      '<div class="dstat"><span class="e">☔</span><b>' + fmt1(h.precipitation[i]||0) + ' mm</b><span>Chuva nessa hora</span></div>' +
-      '<div class="dstat"><span class="e">💧</span><b>' + (h.relative_humidity_2m[i]==null?"—":r0(h.relative_humidity_2m[i])+"%") + '</b><span>Humidade</span></div>' +
-      '<div class="dstat"><span class="e">☁️</span><b>' + (h.cloud_cover[i]==null?"—":r0(h.cloud_cover[i])+"%") + '</b><span>Nuvens</span></div>' +
+      '<div class="dstat"><b>' + r0(h.temperature_2m[i]) + '°C</b><span>Temperatura</span></div>' +
+      '<div class="dstat"><b>' + (h.apparent_temperature[i]==null?"—":r0(h.apparent_temperature[i])+"°C") + '</b><span>Sensação</span></div>' +
+      '<div class="dstat"><b>' + r0(h.wind_speed_10m[i]) + ' km/h</b><span>Vento de ' + compass(h.wind_direction_10m[i]) + ' ' + windArrow(h.wind_direction_10m[i]) + '</span></div>' +
+      '<div class="dstat"><b>' + (h.wind_gusts_10m[i]==null?"—":r0(h.wind_gusts_10m[i])+" km/h") + '</b><span>Rajadas</span></div>' +
+      '<div class="dstat"><b>' + (prob==null?"—":r0(prob)+"%") + '</b><span>Chance de chuva</span></div>' +
+      '<div class="dstat"><b>' + fmt1(h.precipitation[i]||0) + ' mm</b><span>Chuva nessa hora</span></div>' +
+      '<div class="dstat"><b>' + (h.relative_humidity_2m[i]==null?"—":r0(h.relative_humidity_2m[i])+"%") + '</b><span>Humidade</span></div>' +
+      '<div class="dstat"><b>' + (h.cloud_cover[i]==null?"—":r0(h.cloud_cover[i])+"%") + '</b><span>Nuvens</span></div>' +
     '</div></div>';
   var btns = $("hoursBox").querySelectorAll(".hour");
   for (var k=0;k<btns.length;k++) btns[k].setAttribute("aria-pressed", parseInt(btns[k].getAttribute("data-i"),10) === i ? "true" : "false");
@@ -496,14 +493,14 @@ function renderHours(c, d){
   var dayIdx = [];
   for (var i=0;i<times.length;i++) if (times[i].slice(0,10)===today) dayIdx.push(i);
   $("hoursLead").textContent = "Hoje em " + c.name + ": temperatura, vento e chuva hora a hora. Toca numa hora para saberes mais!";
-  function argmax(arr){ var best = dayIdx[0]; dayIdx.forEach(function(i){ if (arr[i] != null && (arr[best] == null || arr[i] > arr[best])) best = i; }); return best; }
+  function argmax(arr){ var best = dayIdx[0]; dayIdx.forEach(function(i){ if (arr[i]!= null && (arr[best] == null || arr[i] > arr[best])) best = i; }); return best; }
   var hotI = argmax(h.temperature_2m), windI = argmax(h.wind_speed_10m), rainI = argmax(h.precipitation_probability);
   function hourOf(i){ return parseInt(times[i].slice(11,13),10) + "h"; }
   var rainProb = h.precipitation_probability[rainI];
   $("highlightsBox").innerHTML =
-    '<button type="button" class="hl" data-i="'+hotI+'" style="background:#ea580c"><span class="e">🔥</span><span>Hora mais quente</span><b>'+hourOf(hotI)+' · '+r0(h.temperature_2m[hotI])+'°C</b><span>toca para ver 👉</span></button>' +
-    '<button type="button" class="hl" data-i="'+windI+'" style="background:#0891b2"><span class="e">💨</span><span>Hora com mais vento</span><b>'+hourOf(windI)+' · '+r0(h.wind_speed_10m[windI])+' km/h</b><span>toca para ver 👉</span></button>' +
-    '<button type="button" class="hl" data-i="'+rainI+'" style="background:#2563eb"><span class="e">🌧️</span><span>Maior chance de chuva</span><b>'+hourOf(rainI)+(rainProb==null?"":" · "+r0(rainProb)+"%")+'</b><span>toca para ver 👉</span></button>';
+    '<button type="button" class="hl" data-i="'+hotI+'" style="background:#ea580c"><span>Hora mais quente</span><b>'+hourOf(hotI)+' · '+r0(h.temperature_2m[hotI])+'°C</b><span>toca para ver</span></button>' +
+    '<button type="button" class="hl" data-i="'+windI+'" style="background:#0891b2"><span>Hora com mais vento</span><b>'+hourOf(windI)+' · '+r0(h.wind_speed_10m[windI])+' km/h</b><span>toca para ver</span></button>' +
+    '<button type="button" class="hl" data-i="'+rainI+'" style="background:#2563eb"><span>Maior chance de chuva</span><b>'+hourOf(rainI)+(rainProb==null?"":" · "+r0(rainProb)+"%")+'</b><span>toca para ver</span></button>';
   var hlBtns = $("highlightsBox").querySelectorAll(".hl");
   for (var k=0;k<hlBtns.length;k++) hlBtns[k].addEventListener("click", function(){
     renderHourDetail(c, d, parseInt(this.getAttribute("data-i"),10));
@@ -517,9 +514,9 @@ function renderHours(c, d){
     var inf = codeInfo(h.weather_code[i2], h.is_day ? h.is_day[i2] : (h2>=7 && h2<20 ? 1 : 0));
     var prob = h.precipitation_probability[i2];
     html += '<button type="button" class="hour" data-i="'+i2+'" aria-pressed="false" aria-label="Detalhes das '+h2+' horas">' +
-      '<span>' + (j===0 ? "Agora" : h2+"h") + '</span><span class="e">' + inf.icon + '</span><b>' + r0(h.temperature_2m[i2]) + '°C</b>' +
-      '<span>💨 ' + r0(h.wind_speed_10m[i2]) + ' km/h</span>' +
-      '<span>💧 ' + (prob==null?"—":r0(prob)+"%") + '</span></button>';
+      '<span>' + (j===0 ? "Agora" : h2+"h") + '</span><b>' + r0(h.temperature_2m[i2]) + '°C</b>' +
+      '<span>Vento ' + r0(h.wind_speed_10m[i2]) + ' km/h</span>' +
+      '<span>Chuva ' + (prob==null?"—":r0(prob)+"%") + '</span></button>';
   }
   $("hoursBox").innerHTML = html;
   var btns = $("hoursBox").querySelectorAll(".hour");
@@ -536,17 +533,17 @@ function renderDayDetail(c, d, i){
   var rain = d.daily.precipitation_probability_max[i];
   var uv = d.daily.uv_index_max ? d.daily.uv_index_max[i] : null;
   $("dayDetail").innerHTML =
-    '<div class="detailPanel"><h3>' + inf.icon + ' ' + c.name + ' — ' + name + '</h3>' +
+    '<div class="detailPanel"><h3>' + c.name + ' — ' + name + '</h3>' +
     '<p class="sub">' + inf.desc + '. Estes são os detalhes desse dia:</p>' +
     '<div class="detailGrid">' +
-      '<div class="dstat"><span class="e">🌡️</span><b>' + r0(d.daily.temperature_2m_min[i]) + '° / ' + r0(d.daily.temperature_2m_max[i]) + '°C</b><span>Mínima / Máxima</span></div>' +
-      '<div class="dstat"><span class="e">🌧️</span><b>' + (rain==null?"—":r0(rain)+"%") + '</b><span>Chance de chuva</span></div>' +
-      '<div class="dstat"><span class="e">☔</span><b>' + fmt1(d.daily.precipitation_sum[i]||0) + ' mm</b><span>Chuva no dia</span></div>' +
-      '<div class="dstat"><span class="e">💨</span><b>' + r0(d.daily.wind_speed_10m_max[i]) + ' km/h</b><span>Vento máximo de ' + compass(d.daily.wind_direction_10m_dominant[i]) + '</span></div>' +
-      '<div class="dstat"><span class="e">🌬️</span><b>' + (d.daily.wind_gusts_10m_max[i]==null?"—":r0(d.daily.wind_gusts_10m_max[i])+" km/h") + '</b><span>Rajadas máximas</span></div>' +
-      '<div class="dstat"><span class="e">☀️</span><b>' + (uv==null?"—":fmt1(uv)) + '</b><span>Índice UV máximo</span></div>' +
-      '<div class="dstat"><span class="e">🌅</span><b>' + hhmm(d.daily.sunrise[i]) + '</b><span>Nascer do sol</span></div>' +
-      '<div class="dstat"><span class="e">🌇</span><b>' + hhmm(d.daily.sunset[i]) + '</b><span>Pôr do sol</span></div>' +
+      '<div class="dstat"><b>' + r0(d.daily.temperature_2m_min[i]) + '° / ' + r0(d.daily.temperature_2m_max[i]) + '°C</b><span>Mínima / Máxima</span></div>' +
+      '<div class="dstat"><b>' + (rain==null?"—":r0(rain)+"%") + '</b><span>Chance de chuva</span></div>' +
+      '<div class="dstat"><b>' + fmt1(d.daily.precipitation_sum[i]||0) + ' mm</b><span>Chuva no dia</span></div>' +
+      '<div class="dstat"><b>' + r0(d.daily.wind_speed_10m_max[i]) + ' km/h</b><span>Vento máximo de ' + compass(d.daily.wind_direction_10m_dominant[i]) + '</span></div>' +
+      '<div class="dstat"><b>' + (d.daily.wind_gusts_10m_max[i]==null?"—":r0(d.daily.wind_gusts_10m_max[i])+" km/h") + '</b><span>Rajadas máximas</span></div>' +
+      '<div class="dstat"><b>' + (uv==null?"—":fmt1(uv)) + '</b><span>Índice UV máximo</span></div>' +
+      '<div class="dstat"><b>' + hhmm(d.daily.sunrise[i]) + '</b><span>Nascer do sol</span></div>' +
+      '<div class="dstat"><b>' + hhmm(d.daily.sunset[i]) + '</b><span>Pôr do sol</span></div>' +
     '</div></div>';
   var btns = $("daysBox").querySelectorAll(".day");
   for (var k=0;k<btns.length;k++) btns[k].setAttribute("aria-pressed", parseInt(btns[k].getAttribute("data-i"),10) === i ? "true" : "false");
@@ -565,9 +562,9 @@ function renderDays(c, d){
       '<span class="e">' + inf.icon + '</span>' +
       '<span>' + inf.desc + '</span>' +
       '<div class="temps">' + r0(d.daily.temperature_2m_min[i]) + '° / ' + r0(d.daily.temperature_2m_max[i]) + '°C</div>' +
-      '<span>💧 Chuva: ' + (rain==null?"—":r0(rain)+"%") + '</span>' +
-      '<span>💨 Vento: ' + r0(d.daily.wind_speed_10m_max[i]) + ' km/h</span>' +
-      '<span>👉 toca para detalhes</span></button>';
+      '<span>Chuva: ' + (rain==null?"—":r0(rain)+"%") + '</span>' +
+      '<span>Vento: ' + r0(d.daily.wind_speed_10m_max[i]) + ' km/h</span>' +
+      '<span>toca para detalhes</span></button>';
   }
   $("daysBox").innerHTML = html;
   var btns = $("daysBox").querySelectorAll(".day");
@@ -580,7 +577,7 @@ function renderDays(c, d){
 
 function loadCity(manual){
   var c = CITIES[current];
-  if (!manual) $("nowBox").innerHTML = '<div class="loading"><span class="spinIcon">🌤️</span><br>A ir buscar o tempo de ' + c.name + '…</div>';
+  if (!manual) $("nowBox").innerHTML = '<div class="loading">A ir buscar o tempo de ' + c.name + '…</div>';
   fetch(cityUrl(c)).then(function(r){
     if (!r.ok) throw new Error("http");
     return r.json();
@@ -589,7 +586,7 @@ function loadCity(manual){
     renderNow(c, d); renderHours(c, d); renderDays(c, d);
   }).catch(function(){
     $("nowBox").innerHTML = errorHtml() +
-      '<div class="actions" style="justify-content:center"><button type="button" class="bigBtn btnSun" id="retryBtn">🔄 Tentar outra vez</button></div>';
+      '<div class="actions" style="justify-content:center"><button type="button" class="bigBtn btnSun" id="retryBtn">Tentar outra vez</button></div>';
     $("chartBox").innerHTML = ""; $("windChartBox").innerHTML = ""; $("highlightsBox").innerHTML = ""; $("hoursBox").innerHTML = ""; $("hourDetail").innerHTML = ""; $("daysBox").innerHTML = ""; $("dayDetail").innerHTML = "";
     $("retryBtn").addEventListener("click", function(){ loadCity(false); loadAll(); });
   });
@@ -606,8 +603,8 @@ function loadAll(){
       if (!cur) return "";
       var inf = codeInfo(cur.weather_code, cur.is_day);
       return '<button type="button" class="mini" data-i="'+i+'" style="background:'+c.color+'" aria-label="Ver o tempo de '+c.name+'">' +
-        '<b>' + c.emoji + " " + c.name + '</b><span class="e">' + inf.icon + '</span>' +
-        '<span class="t">' + r0(cur.temperature_2m) + '°C</span><span>' + inf.desc + '</span><span>👉 toca para detalhes</span></button>';
+        '<b>' + c.name + '</b>' +
+        '<span class="t">' + r0(cur.temperature_2m) + '°C</span><span>' + inf.desc + '</span><span>toca para detalhes</span></button>';
     }).join("");
     var btns = $("allBox").querySelectorAll(".mini");
     for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
@@ -615,7 +612,7 @@ function loadAll(){
       $("h-agora").scrollIntoView({behavior:"smooth"});
     });
   }).catch(function(){
-    $("allBox").innerHTML = '<div class="errorBox">😢 Sem ligação de momento. Toca em «Tentar outra vez» daqui a pouco.</div>';
+    $("allBox").innerHTML = '<div class="errorBox">Sem ligação de momento. Toca em «Tentar outra vez» daqui a pouco.</div>';
   });
 }
 
@@ -627,21 +624,21 @@ function selectCity(i){
 }
 
 function speakWeather(){
-  if (!lastData || !lastCity) return;
+  if (!lastData ||!lastCity) return;
   if (!("speechSynthesis" in window)){
-    $("skyMsg").textContent = "🔇 Este aparelho não consegue falar. Mas podes ler o tempo no ecrã!";
+    $("skyMsg").textContent = "Este aparelho não consegue falar. Mas podes ler o tempo no ecrã!";
     window.scrollTo({top:0,behavior:"smooth"});
     return;
   }
   var cur = lastData.current, inf = codeInfo(cur.weather_code, cur.is_day);
   var rain = lastData.daily.precipitation_probability_max[0];
   var clean = advice(cur, rain==null?0:rain).replace(/[^\p{L}\p{N}\s.,!?%°]/gu,"");
-  var text = "O tempo em " + lastCity.name + ": " + inf.desc + ", " + r0(cur.temperature_2m) +
+  var text = "O tempo em " + lastCity.name + ": " + inf.desc +", " + r0(cur.temperature_2m) +
     " graus. Sensação de " + r0(cur.apparent_temperature) + " graus. Vento de " + r0(cur.wind_speed_10m) +
-    " quilómetros por hora, de " + compass(cur.wind_direction_10m) + ", com rajadas até " +
+    " quilómetros por hora, de " + compass(cur.wind_direction_10m) +", com rajadas até " +
     (cur.wind_gusts_10m==null ? r0(cur.wind_speed_10m) : r0(cur.wind_gusts_10m)) +
     " quilómetros por hora. Humidade de " + r0(cur.relative_humidity_2m) + " por cento." +
-    (rain==null ? "" : " Probabilidade de chuva hoje: " + r0(rain) + " por cento.") + " " + clean;
+    (rain==null ? "" : "Probabilidade de chuva hoje: " + r0(rain) + " por cento.") + " " + clean;
   speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(text);
   u.lang = "pt-PT"; u.rate = 0.95;
@@ -651,24 +648,24 @@ function speakWeather(){
 }
 
 var QUIZ = [
-  {q:"🌧️ O que cai das nuvens quando chove?", opts:["Água 💧","Areia 🏖️","Pipocas 🍿"], a:0, why:"É água! As gotinhas juntam-se nas nuvens e caem."},
-  {q:"🌡️ Que aparelho mede a temperatura?", opts:["Relógio ⏰","Termómetro 🌡️","Telefone 📱"], a:1, why:"O termómetro diz-nos se está frio ou calor."},
-  {q:"🌈 O que aparece no céu depois da chuva, com sol?", opts:["Arco-íris 🌈","Neve ❄️","Lua cheia 🌙"], a:0, why:"O arco-íris nasce da luz do sol nas gotinhas de água."},
-  {q:"⛈️ O que deves fazer quando há trovoada?", opts:["Ir para debaixo de uma árvore 🌳","Ficar em casa, em segurança 🏠","Ir nadar 🏊"], a:1, why:"Em casa estás seguro dos relâmpagos."},
-  {q:"❄️ A que temperatura a água vira gelo?", opts:["100 graus 🔥","50 graus 🌡️","0 graus 🧊"], a:2, why:"Aos 0 graus a água congela e vira gelo."},
-  {q:"💨 Como se chama o ar que se mexe depressa?", opts:["Vento 💨","Chuva 🌧️","Nevoeiro 🌫️"], a:0, why:"O vento é o ar a viajar pelo céu!"}
+  {q:"O que cai das nuvens quando chove?", opts:["Água","Areia","Pipocas "], a:0, why:"É água! As gotinhas juntam-se nas nuvens e caem."},
+  {q:"Que aparelho mede a temperatura?", opts:["Relógio","Termómetro","Telefone "], a:1, why:"O termómetro diz-nos se está frio ou calor."},
+  {q:"O que aparece no céu depois da chuva, com sol?", opts:["Arco-íris","Neve","Lua cheia "], a:0, why:"O arco-íris nasce da luz do sol nas gotinhas de água."},
+  {q:"O que deves fazer quando há trovoada?", opts:["Ir para debaixo de uma árvore","Ficar em casa, em segurança","Ir nadar "], a:1, why:"Em casa estás seguro dos relâmpagos."},
+  {q:"A que temperatura a água vira gelo?", opts:["100 graus","50 graus","0 graus "], a:2, why:"Aos 0 graus a água congela e vira gelo."},
+  {q:"Como se chama o ar que se mexe depressa?", opts:["Vento","Chuva","Nevoeiro "], a:0, why:"O vento é o ar a viajar pelo céu!"}
 ];
 var quizI = 0, score = 0, answered = false;
 function renderQuiz(){
-  $("scoreBox").textContent = "⭐ Pontos: " + score + " de " + QUIZ.length;
+  $("scoreBox").textContent = "Pontos: " + score + " de " + QUIZ.length;
   if (quizI >= QUIZ.length){
-    var msg = score === QUIZ.length ? "🏆 Perfeito! És um verdadeiro meteorologista!" :
-              score >= 4 ? "🎉 Muito bem! Sabes muito do tempo!" :
-              score >= 2 ? "👍 Bom trabalho! Continua a aprender!" :
-              "💪 Boa tentativa! Joga outra vez e vais melhorar!";
+    var msg = score === QUIZ.length ? "Perfeito! És um verdadeiro meteorologista!" :
+              score >= 4 ? "Muito bem! Sabes muito do tempo!" :
+              score >= 2 ? "Bom trabalho! Continua a aprender!" :
+              "Boa tentativa! Joga outra vez e vais melhorar!";
     $("quizBox").innerHTML = '<p class="quizQ">' + msg + '</p>' +
       '<p class="feedback">Fizeste ' + score + ' de ' + QUIZ.length + ' pontos.</p>' +
-      '<button type="button" class="bigBtn btnSun" id="quizAgain">🔄 Jogar outra vez</button>';
+      '<button type="button" class="bigBtn btnSun" id="quizAgain">Jogar outra vez</button>';
     if (score >= 4) confetti();
     $("quizAgain").addEventListener("click", function(){ quizI=0; score=0; renderQuiz(); });
     return;
@@ -691,30 +688,30 @@ function renderQuiz(){
     all[item.a].classList.add("right");
     if (pick === item.a){
       score++;
-      $("quizFb").textContent = "🎉 Certo! " + item.why;
+      $("quizFb").textContent = "Certo! " + item.why;
       confetti();
     } else {
       this.classList.add("wrong");
-      $("quizFb").textContent = "😊 Quase! " + item.why;
+      $("quizFb").textContent = "Quase! " + item.why;
     }
-    $("scoreBox").textContent = "⭐ Pontos: " + score + " de " + QUIZ.length;
+    $("scoreBox").textContent = "Pontos: " + score + " de " + QUIZ.length;
     $("quizNext").innerHTML = '<button type="button" class="bigBtn btnSun" id="quizNextBtn">' +
-      (quizI === QUIZ.length-1 ? "🏁 Ver o resultado" : "➡️ Próxima pergunta") + '</button>';
+      (quizI === QUIZ.length-1 ? "Ver o resultado" : "Próxima pergunta") + '</button>';
     $("quizNextBtn").addEventListener("click", function(){ quizI++; renderQuiz(); });
   });
 }
 
 var FACTS = [
-  "🌧️ Uma nuvem de chuva pode pesar tanto como 100 elefantes! 🐘",
-  "⚡ Um relâmpago é 5 vezes mais quente do que a superfície do Sol!",
-  "🌈 Nunca consegues chegar ao fim do arco-íris: ele mexe-se contigo!",
-  "❄️ Não há dois flocos de neve iguais. Cada um é único!",
-  "💨 O vento mais rápido já medido foi mais depressa do que um carro de corrida!",
-  "🌍 Na Terra, há sempre trovoada em algum lugar, a toda a hora.",
-  "☀️ A luz do Sol demora cerca de 8 minutos a chegar até nós.",
-  "🌫️ O nevoeiro é uma nuvem que desceu para nos visitar cá em baixo!",
-  "🌡️ O lugar mais quente da Terra já passou dos 55 graus. Que calor! 🥵",
-  "🏜️ Há desertos onde quase nunca chove durante anos seguidos."
+  "Uma nuvem de chuva pode pesar tanto como 100 elefantes!",
+  "Um relâmpago é 5 vezes mais quente do que a superfície do Sol!",
+  "Nunca consegues chegar ao fim do arco-íris: ele mexe-se contigo!",
+  "Não há dois flocos de neve iguais. Cada um é único!",
+  "O vento mais rápido já medido foi mais depressa do que um carro de corrida!",
+  "Na Terra, há sempre trovoada em algum lugar, a toda a hora.",
+  "A luz do Sol demora cerca de 8 minutos a chegar até nós.",
+  "O nevoeiro é uma nuvem que desceu para nos visitar cá em baixo!",
+  "O lugar mais quente da Terra já passou dos 55 graus. Que calor!",
+  "Há desertos onde quase nunca chove durante anos seguidos."
 ];
 var factI = Math.floor(Math.random()*FACTS.length);
 function showFact(){ $("factBox").textContent = FACTS[factI % FACTS.length]; }
